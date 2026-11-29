@@ -236,7 +236,8 @@
     "appearance": "Apparence",
     "advanced": "Avancé",
     "about": "À propos",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "Résumez n’importe quelle page, gardez l’essentiel.",
@@ -298,5 +299,36 @@
       "Cliquez sur Generate token, copiez-le, collez-le ci-dessus, cliquez sur Vérifier, puis Enregistrer."
     ],
     "create": "Créer un jeton sur GitHub"
+  },
+  "obsidian": {
+    "heading": "Enregistrer dans Obsidian",
+    "intro": "Le menu Télécharger d’un résumé peut l’enregistrer comme note dans votre coffre Obsidian : des propriétés (titre, source, site, date, sujets, tags) et le résumé en Markdown simple, prêts pour la recherche, Dataview et Bases.",
+    "vault": "Coffre",
+    "vaultPlaceholder": "Vide : le coffre ouvert dans Obsidian",
+    "vaultHint": "Le nom du coffre tel qu’Obsidian l’affiche, ou son ID (sélecteur de coffres → Copy vault ID). L’emplacement du coffre sur le disque n’a pas d’importance.",
+    "folder": "Dossier dans le coffre",
+    "folderHint": "Un chemin dans le coffre, par exemple Siftlume ou Resources/Articles. Vide : à la racine du coffre.",
+    "fileName": "Nom du fichier",
+    "fileNameHint": "Utilisez {{date}}, {{title}} et {{site}}. Les caractères refusés par Obsidian sont retirés et le nom est coupé à 100 caractères.",
+    "headingLanguage": "Langue des titres",
+    "headingAuto": "Celle du résumé (si l’interface la propose)",
+    "tags": "Tags supplémentaires",
+    "tagsHint": "Séparés par des virgules. Chaque note reçoit aussi le tag article.",
+    "method": "Enregistrer via",
+    "methods": {
+      "uri": "Ouvrir dans Obsidian",
+      "download": "Télécharger le .md"
+    },
+    "methodHints": {
+      "uri": "Ouvre Obsidian et y crée la note. Le navigateur demande une fois s’il peut ouvrir Obsidian.",
+      "download": "Télécharge la note dans votre dossier Téléchargements ; déplacez-la vous-même dans le coffre. Fonctionne sans Obsidian sur cet ordinateur."
+    },
+    "howHeading": "Comment ça marche",
+    "how": [
+      "Rien n’est envoyé nulle part : la note passe de ce navigateur à l’app Obsidian de cet ordinateur par un lien obsidian://.",
+      "Une note existante n’est jamais écrasée.",
+      "Une note longue passe par le presse-papiers : après l’enregistrement, il contient la note.",
+      "La note se termine par une section « Mes notes » vide pour vos propres réflexions."
+    ]
   }
 }

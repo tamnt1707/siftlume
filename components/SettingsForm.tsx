@@ -5,6 +5,7 @@ import {
   GithubIcon,
   AiBrain01Icon,
   InformationCircleIcon,
+  Note01Icon,
   PaintBoardIcon,
   SlidersHorizontalIcon,
   TextAlignLeftIcon,
@@ -13,6 +14,7 @@ import { AboutPanel } from '@/components/AboutPanel';
 import { Icon } from '@/components/Icon';
 import { LocalModels } from '@/components/LocalModels';
 import { GitHubPanel } from '@/components/GitHubPanel';
+import { ObsidianPanel } from '@/components/ObsidianPanel';
 import { useTranslation } from 'react-i18next';
 import { AppearancePanel } from '@/components/AppearancePanel';
 import { LanguagePicker } from '@/components/LanguagePicker';
@@ -49,6 +51,7 @@ const TABS = [
   { id: 'summary', icon: TextAlignLeftIcon },
   { id: 'appearance', icon: PaintBoardIcon },
   { id: 'github', icon: GithubIcon },
+  { id: 'obsidian', icon: Note01Icon },
   { id: 'advanced', icon: SlidersHorizontalIcon },
   { id: 'about', icon: InformationCircleIcon },
 ] as const;
@@ -284,8 +287,16 @@ export function SettingsForm({
     // Request the API origin synchronously, inside the click (user gesture).
     const granted = originPattern(baseUrl) ? requestOriginPermission(baseUrl) : Promise.resolve(true);
     return granted.then(async (ok) => {
-      await settingsItem.setValue(settings);
-      setBaseline(settings);
+      // Obsidian settings untouched here may have been set up from a summary meanwhile
+      // (lib/settings.ts saveObsidian): keep the stored ones instead of this form's old copy.
+      const stored = await getSettings();
+      const next =
+        JSON.stringify(settings.obsidian) === JSON.stringify(baseline?.obsidian)
+          ? { ...settings, obsidian: stored.obsidian }
+          : settings;
+      await settingsItem.setValue(next);
+      setSettings(next);
+      setBaseline(next);
       setSaved(true);
       if (setup && !configProblem(settings)) {
         setSetup(false);
@@ -697,6 +708,13 @@ export function SettingsForm({
 
         <Tabs.Content value="github" className="settings-tabs__panel">
           <GitHubPanel token={settings.githubToken} onChange={(githubToken) => update({ githubToken })} />
+        </Tabs.Content>
+
+        <Tabs.Content value="obsidian" className="settings-tabs__panel">
+          <ObsidianPanel
+            value={settings.obsidian}
+            onChange={(patch) => update({ obsidian: { ...settings.obsidian, ...patch } })}
+          />
         </Tabs.Content>
 
         <Tabs.Content value="advanced" className="settings-tabs__panel">

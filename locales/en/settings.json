@@ -235,7 +235,8 @@
     "appearance": "Appearance",
     "advanced": "Advanced",
     "about": "About",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "Summarize any page, keep what matters.",
@@ -297,5 +298,36 @@
       "Click Generate token, copy it, paste it above, click Check, then Save."
     ],
     "create": "Create a token on GitHub"
+  },
+  "obsidian": {
+    "heading": "Save to Obsidian",
+    "intro": "The Download menu on a summary can save it as a note in your Obsidian vault: properties (title, source, site, date, topics, tags) and the summary in plain Markdown, ready for search, Dataview and Bases.",
+    "vault": "Vault",
+    "vaultPlaceholder": "Leave empty for the vault Obsidian has open",
+    "vaultHint": "The vault name as Obsidian shows it, or its ID (vault switcher → Copy vault ID). Where the vault is on your disk does not matter.",
+    "folder": "Folder in the vault",
+    "folderHint": "A path inside the vault, such as Siftlume or Resources/Articles. Empty saves to the vault’s root.",
+    "fileName": "File name",
+    "fileNameHint": "Use {{date}}, {{title}} and {{site}}. Characters Obsidian does not allow are removed, and names are cut at 100 characters.",
+    "headingLanguage": "Heading language",
+    "headingAuto": "Same as the summary (when the interface has it)",
+    "tags": "Extra tags",
+    "tagsHint": "Separated by commas. Every note also gets the tag article.",
+    "method": "Save as",
+    "methods": {
+      "uri": "Open in Obsidian",
+      "download": "Download .md"
+    },
+    "methodHints": {
+      "uri": "Opens Obsidian and creates the note there. The browser asks once whether to open Obsidian.",
+      "download": "Downloads the note to your Downloads folder; move it into your vault yourself. Works without Obsidian on this computer."
+    },
+    "howHeading": "How it works",
+    "how": [
+      "Nothing is sent anywhere: the note goes from this browser to the Obsidian app on this computer, through an obsidian:// link.",
+      "An existing note is never overwritten.",
+      "A long note is passed through the clipboard, so after saving it the clipboard holds the note.",
+      "The note ends with an empty “My notes” section for your own thoughts."
+    ]
   }
 }

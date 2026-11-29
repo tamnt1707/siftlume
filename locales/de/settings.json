@@ -235,7 +235,8 @@
     "appearance": "Darstellung",
     "advanced": "Erweitert",
     "about": "Über",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "Jede Seite zusammengefasst, nur das Wichtige bleibt.",
@@ -297,5 +298,36 @@
       "Generate token klicken, kopieren, oben einfügen, Prüfen klicken, dann Speichern."
     ],
     "create": "Token auf GitHub erstellen"
+  },
+  "obsidian": {
+    "heading": "In Obsidian speichern",
+    "intro": "Über das Download-Menü einer Zusammenfassung kannst du sie als Notiz in deinem Obsidian-Vault speichern: Eigenschaften (Titel, Quelle, Website, Datum, Themen, Tags) und die Zusammenfassung als einfaches Markdown, bereit für Suche, Dataview und Bases.",
+    "vault": "Vault",
+    "vaultPlaceholder": "Leer: der Vault, den Obsidian geöffnet hat",
+    "vaultHint": "Der Name des Vaults, wie Obsidian ihn zeigt, oder seine ID (Vault-Auswahl → Copy vault ID). Wo der Vault auf deiner Festplatte liegt, spielt keine Rolle.",
+    "folder": "Ordner im Vault",
+    "folderHint": "Ein Pfad im Vault, etwa Siftlume oder Resources/Articles. Leer speichert im Hauptordner des Vaults.",
+    "fileName": "Dateiname",
+    "fileNameHint": "Mit {{date}}, {{title}} und {{site}}. Zeichen, die Obsidian nicht erlaubt, werden entfernt, und Namen werden bei 100 Zeichen gekürzt.",
+    "headingLanguage": "Sprache der Überschriften",
+    "headingAuto": "Wie die Zusammenfassung (wenn die Oberfläche sie hat)",
+    "tags": "Weitere Tags",
+    "tagsHint": "Durch Kommas getrennt. Jede Notiz bekommt außerdem den Tag article.",
+    "method": "Speichern als",
+    "methods": {
+      "uri": "In Obsidian öffnen",
+      "download": ".md herunterladen"
+    },
+    "methodHints": {
+      "uri": "Öffnet Obsidian und legt die Notiz dort an. Der Browser fragt einmal, ob er Obsidian öffnen darf.",
+      "download": "Lädt die Notiz in deinen Download-Ordner; verschiebe sie selbst in deinen Vault. Klappt auch ohne Obsidian auf diesem Computer."
+    },
+    "howHeading": "So funktioniert es",
+    "how": [
+      "Nichts wird irgendwohin gesendet: Die Notiz geht über einen obsidian://-Link von diesem Browser an die Obsidian-App auf diesem Computer.",
+      "Eine vorhandene Notiz wird nie überschrieben.",
+      "Eine lange Notiz geht über die Zwischenablage, nach dem Speichern enthält sie also die Notiz.",
+      "Die Notiz endet mit einem leeren Abschnitt „Meine Notizen“ für deine eigenen Gedanken."
+    ]
   }
 }

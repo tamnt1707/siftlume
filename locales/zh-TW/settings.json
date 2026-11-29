@@ -234,7 +234,8 @@
     "appearance": "外觀",
     "advanced": "進階",
     "about": "關於",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "摘要任何頁面,只留下重要內容。",
@@ -296,5 +297,36 @@
       "按 Generate token，複製並貼到上方，按「檢查」，然後儲存。"
     ],
     "create": "在 GitHub 上建立權杖"
+  },
+  "obsidian": {
+    "heading": "儲存到 Obsidian",
+    "intro": "摘要的「下載」選單可以把它存成 Obsidian 儲存庫中的一則筆記：屬性（標題、來源、網站、日期、主題、標籤）加上純 Markdown 摘要，可直接用於搜尋、Dataview 和 Bases。",
+    "vault": "儲存庫",
+    "vaultPlaceholder": "留空則使用 Obsidian 目前開啟的儲存庫",
+    "vaultHint": "填寫 Obsidian 中顯示的儲存庫名稱，或儲存庫 ID（儲存庫切換器 → Copy vault ID）。儲存庫在磁碟上的位置無關緊要。",
+    "folder": "儲存庫中的資料夾",
+    "folderHint": "儲存庫內的路徑，例如 Siftlume 或 Resources/Articles。留空則存在儲存庫根目錄。",
+    "fileName": "檔名",
+    "fileNameHint": "可使用 {{date}}、{{title}} 和 {{site}}。Obsidian 不允許的字元會被移除，名稱最長 100 個字元。",
+    "headingLanguage": "標題語言",
+    "headingAuto": "與摘要相同（介面支援該語言時）",
+    "tags": "額外標籤",
+    "tagsHint": "以逗號分隔。每則筆記也會加上 article 標籤。",
+    "method": "儲存方式",
+    "methods": {
+      "uri": "在 Obsidian 中開啟",
+      "download": "下載 .md"
+    },
+    "methodHints": {
+      "uri": "開啟 Obsidian 並在其中建立筆記。瀏覽器會詢問一次是否開啟 Obsidian。",
+      "download": "把筆記下載到「下載」資料夾，需要你自己移到儲存庫。這台電腦沒有安裝 Obsidian 也能用。"
+    },
+    "howHeading": "運作方式",
+    "how": [
+      "不會傳送到任何地方：筆記透過 obsidian:// 連結，從這個瀏覽器交給這台電腦上的 Obsidian 應用程式。",
+      "絕不會覆寫已有的筆記。",
+      "較長的筆記會經由剪貼簿傳遞，所以儲存後剪貼簿裡是這則筆記。",
+      "筆記結尾有一個空白的「我的筆記」區段，留給你自己的想法。"
+    ]
   }
 }

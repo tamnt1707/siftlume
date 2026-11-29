@@ -236,7 +236,8 @@
     "appearance": "Aparência",
     "advanced": "Avançado",
     "about": "Sobre",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "Resuma qualquer página e fique só com o que importa.",
@@ -298,5 +299,36 @@
       "Clique em Generate token, copie, cole acima, clique em Verificar e depois em Salvar."
     ],
     "create": "Criar um token no GitHub"
+  },
+  "obsidian": {
+    "heading": "Salvar no Obsidian",
+    "intro": "O menu Baixar de um resumo pode salvá-lo como nota no seu cofre do Obsidian: propriedades (título, fonte, site, data, temas, tags) e o resumo em Markdown simples, pronto para a busca, o Dataview e o Bases.",
+    "vault": "Cofre",
+    "vaultPlaceholder": "Vazio: o cofre aberto no Obsidian",
+    "vaultHint": "O nome do cofre como o Obsidian mostra, ou o ID dele (seletor de cofres → Copy vault ID). Não importa onde o cofre está no disco.",
+    "folder": "Pasta no cofre",
+    "folderHint": "Um caminho dentro do cofre, como Siftlume ou Resources/Articles. Vazio salva na raiz do cofre.",
+    "fileName": "Nome do arquivo",
+    "fileNameHint": "Use {{date}}, {{title}} e {{site}}. Caracteres que o Obsidian não aceita são removidos e o nome é cortado em 100 caracteres.",
+    "headingLanguage": "Idioma dos títulos",
+    "headingAuto": "O mesmo do resumo (quando a interface tem esse idioma)",
+    "tags": "Tags extras",
+    "tagsHint": "Separadas por vírgulas. Toda nota também recebe a tag article.",
+    "method": "Salvar como",
+    "methods": {
+      "uri": "Abrir no Obsidian",
+      "download": "Baixar .md"
+    },
+    "methodHints": {
+      "uri": "Abre o Obsidian e cria a nota lá. O navegador pergunta uma vez se pode abrir o Obsidian.",
+      "download": "Baixa a nota para a pasta Downloads; mova-a você mesmo para o cofre. Funciona sem o Obsidian neste computador."
+    },
+    "howHeading": "Como funciona",
+    "how": [
+      "Nada é enviado para lugar nenhum: a nota vai deste navegador para o app do Obsidian neste computador por um link obsidian://.",
+      "Uma nota existente nunca é sobrescrita.",
+      "Uma nota longa passa pela área de transferência; depois de salvar, ela contém a nota.",
+      "A nota termina com uma seção vazia “Minhas notas” para suas próprias ideias."
+    ]
   }
 }

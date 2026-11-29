@@ -293,5 +293,27 @@
   },
   "related": {
     "title": "你之前读过相关内容："
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "要点",
+      "quotes": "引文",
+      "notes": "我的笔记"
+    },
+    "menuTitle": "Obsidian（.md 笔记）",
+    "menuDesc": "带属性的笔记，存入你的 Obsidian 仓库",
+    "menuTarget": "存入 {{target}}",
+    "openVault": "当前打开的仓库",
+    "setupTitle": "笔记存到哪里？",
+    "setupMore": "文件名、标签和标题语言在 设置 → Obsidian 中。",
+    "saveAndSend": "保存并发送",
+    "cancel": "取消",
+    "sent": "已发送到 Obsidian。",
+    "sentClipboard": "已发送到 Obsidian。笔记较长，因此通过剪贴板发送：剪贴板里现在是这条笔记。",
+    "downloaded": "已下载为笔记，请把它移到你的仓库中。",
+    "menuDownload": "下载 .md 笔记，再移到你的仓库",
+    "buildFailed": "无法根据这份摘要生成笔记。",
+    "clipboardFailed": "笔记太长，无法通过链接发送，剪贴板也不可用，因此已改为下载。"
   }
 }

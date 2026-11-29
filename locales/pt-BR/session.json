@@ -317,5 +317,27 @@
   },
   "related": {
     "title": "Você já leu sobre isto:"
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "Pontos principais",
+      "quotes": "Citações",
+      "notes": "Minhas notas"
+    },
+    "menuTitle": "Obsidian (nota .md)",
+    "menuDesc": "Uma nota com propriedades no seu cofre do Obsidian",
+    "menuTarget": "Em {{target}}",
+    "openVault": "o cofre aberto",
+    "setupTitle": "Onde salvar as notas?",
+    "setupMore": "Nome do arquivo, tags e idioma dos títulos ficam em Configurações → Obsidian.",
+    "saveAndSend": "Salvar e enviar",
+    "cancel": "Cancelar",
+    "sent": "Enviado ao Obsidian.",
+    "sentClipboard": "Enviado ao Obsidian. A nota era longa e passou pela área de transferência: ela agora contém a nota.",
+    "downloaded": "Baixada como nota. Mova-a para o seu cofre.",
+    "menuDownload": "Baixa uma nota .md para mover para o seu cofre",
+    "buildFailed": "Não foi possível criar uma nota a partir deste resumo.",
+    "clipboardFailed": "A nota era longa demais para um link e a área de transferência não estava disponível, então ela foi baixada."
   }
 }

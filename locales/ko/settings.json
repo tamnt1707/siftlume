@@ -234,7 +234,8 @@
     "appearance": "모양",
     "advanced": "고급",
     "about": "정보",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "어떤 페이지든 요약하고, 중요한 것만 남깁니다.",
@@ -296,5 +297,36 @@
       "Generate token을 눌러 복사하고 위에 붙여 넣은 뒤 '확인'을 누르고 저장합니다."
     ],
     "create": "GitHub에서 토큰 만들기"
+  },
+  "obsidian": {
+    "heading": "Obsidian에 저장",
+    "intro": "요약의 다운로드 메뉴에서 Obsidian 보관소에 노트로 저장할 수 있습니다. 속성(제목, 출처, 사이트, 날짜, 주제, 태그)과 일반 Markdown 요약으로 저장되어 검색, Dataview, Bases에서 바로 쓸 수 있습니다.",
+    "vault": "보관소",
+    "vaultPlaceholder": "비워 두면 Obsidian에 열려 있는 보관소",
+    "vaultHint": "Obsidian에 표시되는 보관소 이름 또는 ID(보관소 전환기 → Copy vault ID). 보관소가 디스크 어디에 있는지는 상관없습니다.",
+    "folder": "보관소 안의 폴더",
+    "folderHint": "보관소 안의 경로(예: Siftlume, Resources/Articles). 비워 두면 보관소 최상위에 저장합니다.",
+    "fileName": "파일 이름",
+    "fileNameHint": "{{date}}, {{title}}, {{site}}를 쓸 수 있습니다. Obsidian에서 허용하지 않는 문자는 지워지고, 이름은 100자에서 잘립니다.",
+    "headingLanguage": "제목 언어",
+    "headingAuto": "요약과 같음(인터페이스에 있는 언어일 때)",
+    "tags": "추가 태그",
+    "tagsHint": "쉼표로 구분합니다. 모든 노트에 article 태그도 붙습니다.",
+    "method": "저장 방식",
+    "methods": {
+      "uri": "Obsidian에서 열기",
+      "download": ".md 다운로드"
+    },
+    "methodHints": {
+      "uri": "Obsidian을 열고 그 안에 노트를 만듭니다. Obsidian을 열지 브라우저가 한 번 묻습니다.",
+      "download": "노트를 다운로드 폴더에 저장합니다. 보관소로는 직접 옮기세요. 이 컴퓨터에 Obsidian이 없어도 됩니다."
+    },
+    "howHeading": "작동 방식",
+    "how": [
+      "어디로도 전송하지 않습니다. 노트는 obsidian:// 링크로 이 브라우저에서 이 컴퓨터의 Obsidian 앱으로 전달됩니다.",
+      "기존 노트를 덮어쓰지 않습니다.",
+      "긴 노트는 클립보드를 거쳐 전달되므로, 저장한 뒤 클립보드에는 그 노트가 들어 있습니다.",
+      "노트 끝에는 내 생각을 적을 빈 “내 메모” 섹션이 있습니다."
+    ]
   }
 }

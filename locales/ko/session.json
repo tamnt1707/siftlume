@@ -293,5 +293,27 @@
   },
   "related": {
     "title": "이 주제로 전에 읽은 글:"
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "핵심 내용",
+      "quotes": "인용",
+      "notes": "내 메모"
+    },
+    "menuTitle": "Obsidian (.md 노트)",
+    "menuDesc": "속성이 담긴 노트를 Obsidian 보관소에",
+    "menuTarget": "{{target}}에 저장",
+    "openVault": "열려 있는 보관소",
+    "setupTitle": "노트를 어디에 저장할까요?",
+    "setupMore": "파일 이름, 태그, 제목 언어는 설정 → Obsidian에 있습니다.",
+    "saveAndSend": "저장하고 보내기",
+    "cancel": "취소",
+    "sent": "Obsidian으로 보냈습니다.",
+    "sentClipboard": "Obsidian으로 보냈습니다. 노트가 길어 클립보드를 거쳤기 때문에 지금 클립보드에 이 노트가 들어 있습니다.",
+    "downloaded": "노트로 다운로드했습니다. 보관소로 옮겨 주세요.",
+    "menuDownload": ".md 노트를 다운로드해 보관소로 옮기기",
+    "buildFailed": "이 요약으로 노트를 만들 수 없습니다.",
+    "clipboardFailed": "노트가 링크로 보내기에는 너무 길고 클립보드도 쓸 수 없어 대신 다운로드했습니다."
   }
 }

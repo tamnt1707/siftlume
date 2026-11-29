@@ -236,7 +236,8 @@
     "appearance": "Apariencia",
     "advanced": "Avanzado",
     "about": "Acerca de",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "Resume cualquier página y quédate con lo importante.",
@@ -298,5 +299,36 @@
       "Pulsa Generate token, cópialo, pégalo arriba, pulsa Comprobar y luego Guardar."
     ],
     "create": "Crear un token en GitHub"
+  },
+  "obsidian": {
+    "heading": "Guardar en Obsidian",
+    "intro": "El menú Descargar de un resumen puede guardarlo como nota en tu bóveda de Obsidian: propiedades (título, fuente, sitio, fecha, temas, etiquetas) y el resumen en Markdown simple, listo para la búsqueda, Dataview y Bases.",
+    "vault": "Bóveda",
+    "vaultPlaceholder": "Vacío: la bóveda que Obsidian tiene abierta",
+    "vaultHint": "El nombre de la bóveda tal como lo muestra Obsidian, o su ID (selector de bóvedas → Copy vault ID). No importa dónde esté la bóveda en tu disco.",
+    "folder": "Carpeta en la bóveda",
+    "folderHint": "Una ruta dentro de la bóveda, como Siftlume o Resources/Articles. Vacío guarda en la raíz de la bóveda.",
+    "fileName": "Nombre de archivo",
+    "fileNameHint": "Usa {{date}}, {{title}} y {{site}}. Se quitan los caracteres que Obsidian no admite y el nombre se corta a 100 caracteres.",
+    "headingLanguage": "Idioma de los títulos",
+    "headingAuto": "El del resumen (si la interfaz lo tiene)",
+    "tags": "Etiquetas extra",
+    "tagsHint": "Separadas por comas. Cada nota lleva también la etiqueta article.",
+    "method": "Guardar como",
+    "methods": {
+      "uri": "Abrir en Obsidian",
+      "download": "Descargar .md"
+    },
+    "methodHints": {
+      "uri": "Abre Obsidian y crea la nota allí. El navegador pregunta una vez si quieres abrir Obsidian.",
+      "download": "Descarga la nota en tu carpeta de descargas; muévela tú a la bóveda. Funciona sin Obsidian en este equipo."
+    },
+    "howHeading": "Cómo funciona",
+    "how": [
+      "No se envía nada a ningún sitio: la nota pasa de este navegador a la app de Obsidian de este equipo con un enlace obsidian://.",
+      "Nunca se sobrescribe una nota existente.",
+      "Una nota larga pasa por el portapapeles, así que después de guardarla el portapapeles contiene la nota.",
+      "La nota termina con una sección vacía «Mis notas» para tus propias ideas."
+    ]
   }
 }

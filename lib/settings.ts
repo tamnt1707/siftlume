@@ -4,6 +4,7 @@ import { DEFAULT_APPEARANCE, type Appearance, type ColorMode } from './appearanc
 import { SUMMARY_STYLES, type SummaryStyle } from './refine';
 import { ANALYSIS_MODES, MAX_CUSTOM_MODES, type CustomMode, type ModeId } from './modes';
 import { HAS_SIDE_PANEL } from './platform';
+import { DEFAULT_OBSIDIAN, normalizeObsidian, type ObsidianSettings } from './obsidian-settings';
 
 /**
  * How the provider is called:
@@ -242,6 +243,8 @@ export interface Settings {
   appearance: Appearance;
   /** Where results open: next to the page in the side panel, or in a new full-page tab. */
   display: DisplayMode;
+  /** Save to Obsidian: vault, folder, file name, tags (Settings → Obsidian). */
+  obsidian: ObsidianSettings;
 }
 
 export type DisplayMode = 'sidepanel' | 'tab';
@@ -262,6 +265,7 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
   appearance: DEFAULT_APPEARANCE,
   display: 'sidepanel',
+  obsidian: DEFAULT_OBSIDIAN,
 };
 
 /** The provider settings actually used for a request. */
@@ -328,6 +332,7 @@ export function normalizeSettings(raw: Partial<Settings> | null | undefined): Se
         }))
     : [];
   s.styles = Array.isArray(s.styles) ? s.styles.filter((x) => SUMMARY_STYLES.includes(x)) : [];
+  s.obsidian = normalizeObsidian(s.obsidian);
   return s;
 }
 
@@ -347,6 +352,12 @@ export async function rememberLastUsed(patch: Partial<Pick<Settings, 'language' 
   if (Object.entries(patch).every(([k, v]) => stored[k as keyof Settings] === v)) return false;
   await settingsItem.setValue({ ...stored, ...patch });
   return true;
+}
+
+/** Writes only the Obsidian settings (from the result toolbar's setup), leaving the rest as stored. */
+export async function saveObsidian(obsidian: ObsidianSettings) {
+  const stored = { ...DEFAULT_SETTINGS, ...(await settingsItem.getValue()) };
+  await settingsItem.setValue({ ...stored, obsidian: normalizeObsidian(obsidian) });
 }
 
 /** Match pattern for chrome.permissions, e.g. "https://api.openai.com/*". */

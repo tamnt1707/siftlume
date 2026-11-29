@@ -2240,6 +2240,29 @@ button.ui-menu__item:focus-visible {
   background: var(--accent-soft);
 }
 
+/* First Save to Obsidian: where notes go, set up inside the Download menu. */
+.obsidian-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 12px;
+}
+
+.obsidian-setup__title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.obsidian-setup .field {
+  margin: 0;
+}
+
+.obsidian-setup .row {
+  justify-content: flex-end;
+}
+
 /* Radix marks the keyboard/hover item with data-highlighted, cmdk with data-selected. */
 .ui-menu__item[data-highlighted],
 .ui-menu__item[data-selected='true'] {

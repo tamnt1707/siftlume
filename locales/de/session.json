@@ -305,5 +305,27 @@
   },
   "related": {
     "title": "Dazu hast du schon gelesen:"
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "Kernpunkte",
+      "quotes": "Zitate",
+      "notes": "Meine Notizen"
+    },
+    "menuTitle": "Obsidian (.md-Notiz)",
+    "menuDesc": "Eine Notiz mit Eigenschaften in deinem Obsidian-Vault",
+    "menuTarget": "In {{target}}",
+    "openVault": "den geöffneten Vault",
+    "setupTitle": "Wohin sollen Notizen?",
+    "setupMore": "Dateiname, Tags und Sprache der Überschriften findest du unter Einstellungen → Obsidian.",
+    "saveAndSend": "Speichern und senden",
+    "cancel": "Abbrechen",
+    "sent": "An Obsidian gesendet.",
+    "sentClipboard": "An Obsidian gesendet. Die Notiz war lang und ging über die Zwischenablage: Sie enthält jetzt die Notiz.",
+    "downloaded": "Als Notiz heruntergeladen. Verschiebe sie in deinen Vault.",
+    "menuDownload": "Lädt eine .md-Notiz herunter, die du in deinen Vault verschiebst",
+    "buildFailed": "Aus dieser Zusammenfassung ließ sich keine Notiz erstellen.",
+    "clipboardFailed": "Die Notiz war zu lang für einen Link und die Zwischenablage war nicht verfügbar, daher wurde sie heruntergeladen."
   }
 }

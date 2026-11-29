@@ -234,7 +234,8 @@
     "appearance": "外观",
     "advanced": "高级",
     "about": "关于",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "总结任何页面,只留下重要内容。",
@@ -296,5 +297,36 @@
       "点击 Generate token，复制并粘贴到上方，点击“检查”，然后保存。"
     ],
     "create": "在 GitHub 上创建令牌"
+  },
+  "obsidian": {
+    "heading": "保存到 Obsidian",
+    "intro": "摘要的“下载”菜单可以把它保存为 Obsidian 仓库中的一条笔记：属性（标题、来源、网站、日期、主题、标签）加上纯 Markdown 摘要，可直接用于搜索、Dataview 和 Bases。",
+    "vault": "仓库",
+    "vaultPlaceholder": "留空则使用 Obsidian 当前打开的仓库",
+    "vaultHint": "填写 Obsidian 中显示的仓库名称，或仓库 ID（仓库切换器 → Copy vault ID）。仓库在磁盘上的位置无关紧要。",
+    "folder": "仓库中的文件夹",
+    "folderHint": "仓库内的路径，例如 Siftlume 或 Resources/Articles。留空则保存在仓库根目录。",
+    "fileName": "文件名",
+    "fileNameHint": "可使用 {{date}}、{{title}} 和 {{site}}。Obsidian 不允许的字符会被去掉，名称最长 100 个字符。",
+    "headingLanguage": "标题语言",
+    "headingAuto": "与摘要相同（界面支持该语言时）",
+    "tags": "附加标签",
+    "tagsHint": "用逗号分隔。每条笔记还会带上 article 标签。",
+    "method": "保存方式",
+    "methods": {
+      "uri": "在 Obsidian 中打开",
+      "download": "下载 .md"
+    },
+    "methodHints": {
+      "uri": "打开 Obsidian 并在其中创建笔记。浏览器会询问一次是否打开 Obsidian。",
+      "download": "把笔记下载到“下载”文件夹，需要你自己移到仓库中。本机没有安装 Obsidian 也能用。"
+    },
+    "howHeading": "工作方式",
+    "how": [
+      "不会发送到任何地方：笔记通过 obsidian:// 链接，从这个浏览器交给本机的 Obsidian 应用。",
+      "绝不会覆盖已有的笔记。",
+      "较长的笔记会通过剪贴板传递，所以保存后剪贴板里是这条笔记。",
+      "笔记末尾有一个空的“我的笔记”部分，留给你自己的想法。"
+    ]
   }
 }

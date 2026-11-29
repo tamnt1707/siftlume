@@ -305,5 +305,27 @@
   },
   "related": {
     "title": "You read about this before:"
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "Key points",
+      "quotes": "Quotes",
+      "notes": "My notes"
+    },
+    "menuTitle": "Obsidian (.md note)",
+    "menuDesc": "A note with properties in your Obsidian vault",
+    "menuTarget": "Into {{target}}",
+    "openVault": "the open vault",
+    "setupTitle": "Where should notes go?",
+    "setupMore": "File name, tags and heading language are in Settings → Obsidian.",
+    "saveAndSend": "Save and send",
+    "cancel": "Cancel",
+    "sent": "Sent to Obsidian.",
+    "sentClipboard": "Sent to Obsidian. The note was long, so it went through your clipboard: the clipboard now holds the note.",
+    "downloaded": "Downloaded as a note. Move it into your vault.",
+    "menuDownload": "Downloads a .md note to move into your vault",
+    "buildFailed": "Could not make a note from this summary.",
+    "clipboardFailed": "The note was too long for a link and the clipboard was not available, so it was downloaded instead."
   }
 }

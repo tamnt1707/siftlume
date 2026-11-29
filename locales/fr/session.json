@@ -317,5 +317,27 @@
   },
   "related": {
     "title": "Vous avez déjà lu sur ce sujet :"
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "Points clés",
+      "quotes": "Citations",
+      "notes": "Mes notes"
+    },
+    "menuTitle": "Obsidian (note .md)",
+    "menuDesc": "Une note avec ses propriétés dans votre coffre Obsidian",
+    "menuTarget": "Dans {{target}}",
+    "openVault": "le coffre ouvert",
+    "setupTitle": "Où enregistrer les notes ?",
+    "setupMore": "Le nom du fichier, les tags et la langue des titres sont dans Réglages → Obsidian.",
+    "saveAndSend": "Enregistrer et envoyer",
+    "cancel": "Annuler",
+    "sent": "Envoyée dans Obsidian.",
+    "sentClipboard": "Envoyée dans Obsidian. La note était longue et est passée par le presse-papiers : il contient maintenant la note.",
+    "downloaded": "Téléchargée en note. Déplacez-la dans votre coffre.",
+    "menuDownload": "Télécharge une note .md à déplacer dans votre coffre",
+    "buildFailed": "Impossible de créer une note à partir de ce résumé.",
+    "clipboardFailed": "La note était trop longue pour un lien et le presse-papiers n’était pas disponible : elle a été téléchargée."
   }
 }
