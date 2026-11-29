@@ -342,10 +342,11 @@
       "data": "Data",
       "details": "Details"
     },
-    "autoNeedsAccess": "Not saved to Obsidian yet: after a browser restart, allow it once from Download → Obsidian.",
     "autoUpdated": "Updated {{path}}.",
     "autoEdited": "Not updated: {{path}} was edited in Obsidian.",
     "autoFailed": "Could not save to the vault folder. Check it in Settings → Obsidian.",
-    "alreadySaved": "Already saved as {{path}}."
+    "alreadySaved": "Already saved as {{path}}.",
+    "waitingAccess": "Not saved to Obsidian yet: Chrome needs your OK to edit the vault folder again. Choose “Allow on every visit” and it stops asking.",
+    "allowAndSave": "Allow and save"
   }
 }

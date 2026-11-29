@@ -376,6 +376,14 @@ kbd {
   background: var(--warn-bg);
 }
 
+/* Buttons at the end of a banner (Save to Obsidian: allow and save, dismiss). */
+.banner__actions {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+}
+
 .toast {
   position: fixed;
   left: 50%;

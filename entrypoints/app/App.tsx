@@ -75,7 +75,7 @@ export default function App({ surface = 'page' }: { surface?: 'page' | 'panel' }
   }, []);
 
   // Here rather than in SessionView: a run that ends while History or Settings is open is saved.
-  useObsidianAutoSave(ctrl, settings, notify);
+  const autoSave = useObsidianAutoSave(ctrl, settings, notify);
 
   const problem = loaded ? configProblem(settings) : null;
   const problemRef = useRef(problem);
@@ -291,6 +291,19 @@ export default function App({ surface = 'page' }: { surface?: 'page' | 'panel' }
           </div>
         )}
         {ctrl.warning && <div className="banner banner--warn">{ctrl.warning}</div>}
+        {autoSave.waiting && view === 'main' && (
+          <div className="banner banner--warn" role="status">
+            <span>{t('session:obsidian.waitingAccess')}</span>
+            <span className="banner__actions">
+              <button className="btn btn--sm btn--primary" onClick={autoSave.allowAndSave}>
+                {t('session:obsidian.allowAndSave')}
+              </button>
+              <button className="link" onClick={autoSave.dismiss}>
+                {t('actions.dismiss')}
+              </button>
+            </span>
+          </div>
+        )}
 
         {view === 'settings' ? (
           <SettingsForm

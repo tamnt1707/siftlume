@@ -330,10 +330,11 @@
       "data": "Số liệu",
       "details": "Chi tiết"
     },
-    "autoNeedsAccess": "Chưa lưu vào Obsidian: sau khi khởi động lại trình duyệt, hãy cho phép một lần ở Tải về → Obsidian.",
     "autoUpdated": "Đã cập nhật {{path}}.",
     "autoEdited": "Không cập nhật: {{path}} đã được sửa trong Obsidian.",
     "autoFailed": "Không lưu được vào thư mục vault. Kiểm tra ở Cài đặt → Obsidian.",
-    "alreadySaved": "Đã lưu sẵn ở {{path}}."
+    "alreadySaved": "Đã lưu sẵn ở {{path}}.",
+    "waitingAccess": "Chưa lưu vào Obsidian: Chrome cần bạn cho phép lại việc chỉnh sửa thư mục vault. Chọn “Allow on every visit” để không bị hỏi lại.",
+    "allowAndSave": "Cho phép và lưu"
   }
 }

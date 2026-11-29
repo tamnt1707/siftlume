@@ -330,10 +330,11 @@
       "data": "ข้อมูล",
       "details": "รายละเอียด"
     },
-    "autoNeedsAccess": "ยังไม่ได้บันทึกลง Obsidian หลังรีสตาร์ตเบราว์เซอร์ ให้อนุญาตหนึ่งครั้งที่ ดาวน์โหลด → Obsidian",
     "autoUpdated": "อัปเดต {{path}} แล้ว",
     "autoEdited": "ไม่ได้อัปเดต: {{path}} ถูกแก้ไขใน Obsidian แล้ว",
     "autoFailed": "บันทึกลงโฟลเดอร์ vault ไม่ได้ ตรวจสอบที่ การตั้งค่า → Obsidian",
-    "alreadySaved": "บันทึกไว้แล้วที่ {{path}}"
+    "alreadySaved": "บันทึกไว้แล้วที่ {{path}}",
+    "waitingAccess": "ยังไม่ได้บันทึกลง Obsidian: Chrome ต้องให้คุณอนุญาตแก้ไขโฟลเดอร์ vault อีกครั้ง เลือก “Allow on every visit” แล้วจะไม่ถามอีก",
+    "allowAndSave": "อนุญาตและบันทึก"
   }
 }

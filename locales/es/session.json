@@ -354,10 +354,11 @@
       "data": "Datos",
       "details": "Detalles"
     },
-    "autoNeedsAccess": "Aún no se guardó en Obsidian: tras reiniciar el navegador, permítelo una vez desde Descargar → Obsidian.",
     "autoUpdated": "{{path}} actualizada.",
     "autoEdited": "No se actualizó: {{path}} se editó en Obsidian.",
     "autoFailed": "No se pudo guardar en la carpeta de la bóveda. Revísala en Ajustes → Obsidian.",
-    "alreadySaved": "Ya está guardada como {{path}}."
+    "alreadySaved": "Ya está guardada como {{path}}.",
+    "waitingAccess": "Aún no se guardó en Obsidian: Chrome necesita que vuelvas a permitir editar la carpeta de la bóveda. Elige “Allow on every visit” y no volverá a preguntar.",
+    "allowAndSave": "Permitir y guardar"
   }
 }
