@@ -236,7 +236,8 @@
     "appearance": "Aparência",
     "advanced": "Avançado",
     "about": "Sobre",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "Resuma qualquer página e fique só com o que importa.",
@@ -298,5 +299,54 @@
       "Clique em Generate token, copie, cole acima, clique em Verificar e depois em Salvar."
     ],
     "create": "Criar um token no GitHub"
+  },
+  "obsidian": {
+    "heading": "Salvar no Obsidian",
+    "intro": "O menu Baixar de um resumo pode salvá-lo como nota no seu cofre do Obsidian: propriedades (título, fonte, site, data, temas, tags) e o resumo em Markdown simples, pronto para a busca, o Dataview e o Bases.",
+    "vault": "Cofre",
+    "vaultPlaceholder": "Vazio: o cofre aberto no Obsidian",
+    "vaultHint": "O nome do cofre como o Obsidian mostra, ou o ID dele (seletor de cofres → Copy vault ID). Não importa onde o cofre está no disco.",
+    "folder": "Pasta no cofre",
+    "folderHint": "Um caminho dentro do cofre, como Siftlume ou Resources/Articles. Vazio salva na raiz do cofre.",
+    "fileName": "Nome do arquivo",
+    "fileNameHint": "Use {{date}}, {{title}} e {{site}}. Caracteres que o Obsidian não aceita são removidos e o nome é cortado em 100 caracteres.",
+    "headingLanguage": "Idioma dos títulos",
+    "headingAuto": "O mesmo do resumo (quando a interface tem esse idioma)",
+    "tags": "Tags extras",
+    "tagsHint": "Separadas por vírgulas. Toda nota também recebe a tag article.",
+    "method": "Salvar como",
+    "methods": {
+      "folder": "Gravar na pasta do cofre",
+      "uri": "Abrir no Obsidian",
+      "download": "Baixar .md"
+    },
+    "methodHints": {
+      "folder": "Grava o arquivo da nota direto na pasta do seu cofre neste computador. O Obsidian reconhece sozinho.",
+      "uri": "Abre o Obsidian e cria a nota lá. O navegador pergunta uma vez se pode abrir o Obsidian.",
+      "download": "Baixa a nota para a pasta Downloads; mova-a você mesmo para o cofre. Funciona sem o Obsidian neste computador."
+    },
+    "howHeading": "Como funciona",
+    "how": [
+      "Nada é enviado para lugar nenhum: a nota é gravada na pasta do seu cofre ou vai para o app do Obsidian neste computador por um link obsidian://.",
+      "Uma nota existente nunca é sobrescrita: a nova recebe um número (Note 1.md).",
+      "Com um link obsidian://, uma nota longa passa pela área de transferência; depois de salvar, ela contém a nota.",
+      "A nota termina com uma seção vazia “Minhas notas” para suas próprias ideias."
+    ],
+    "vaultFolder": "Pasta do cofre",
+    "noVaultFolder": "Nenhuma pasta escolhida",
+    "pickVaultFolder": "Escolher pasta do cofre…",
+    "changeVaultFolder": "Trocar…",
+    "vaultFolderHint": "Escolha a pasta que contém o seu cofre (a que tem a pasta .obsidian dentro). O navegador pede permissão para editá-la; depois de reiniciar, pode pedir de novo ao salvar. A pasta fica lembrada assim que você a escolhe.",
+    "pickFailed": "O navegador não permitiu essa pasta. Escolha uma pasta dentro de Documentos ou dos seus projetos.",
+    "openAfterSave": "Abrir a nota no Obsidian",
+    "openAfterSaveHint": "Depois de salvar, mostra a nova nota no Obsidian.",
+    "notVaultRoot": "“{{name}}” não tem a pasta .obsidian, então talvez não seja o cofre: as notas são gravadas, mas o Obsidian não consegue abri-las daqui. Escolha a pasta principal do cofre.",
+    "folderPickHint": "Ao digitar, escolha uma pasta do seu cofre na lista ou digite uma nova: ela é criada no primeiro salvamento.",
+    "showFolders": "Mostrar as pastas do cofre",
+    "autoSave": "Salvar cada resumo automaticamente",
+    "autoSaveHint": "Quando um resumo termina, a nota é gravada no cofre sem clique. Refinar atualiza a mesma nota, a menos que você a tenha editado no Obsidian.",
+    "accessNeeded": "No momento o Chrome não permite que o Siftlume edite esta pasta: ele pergunta de novo depois que todas as páginas do Siftlume são fechadas ou após reiniciar. Se aparecer “Allow on every visit”, escolha essa opção.",
+    "allowFolder": "Permitir",
+    "accessRefused": "Não foi permitido editar a pasta. Os resumos vão oferecer “Permitir e salvar” até que seja permitido."
   }
 }

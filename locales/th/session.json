@@ -293,5 +293,48 @@
   },
   "related": {
     "title": "คุณเคยอ่านเรื่องนี้แล้ว:"
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "ประเด็นสำคัญ",
+      "quotes": "คำพูดอ้างอิง",
+      "notes": "บันทึกของฉัน"
+    },
+    "menuTitle": "Obsidian (โน้ต .md)",
+    "menuDesc": "โน้ตพร้อมคุณสมบัติใน vault ของ Obsidian",
+    "menuTarget": "ไปที่ {{target}}",
+    "openVault": "vault ที่เปิดอยู่",
+    "setupTitle": "จะเก็บโน้ตไว้ที่ไหน",
+    "setupMore": "ชื่อไฟล์ แท็ก และภาษาของหัวข้ออยู่ใน การตั้งค่า → Obsidian",
+    "saveAndSend": "บันทึกและส่ง",
+    "cancel": "ยกเลิก",
+    "sent": "ส่งไปยัง Obsidian แล้ว",
+    "sentClipboard": "ส่งไปยัง Obsidian แล้ว โน้ตยาวจึงส่งผ่านคลิปบอร์ด ตอนนี้คลิปบอร์ดมีโน้ตนี้อยู่",
+    "downloaded": "ดาวน์โหลดเป็นโน้ตแล้ว ย้ายไปไว้ใน vault ของคุณ",
+    "menuDownload": "ดาวน์โหลดโน้ต .md เพื่อย้ายเข้า vault",
+    "buildFailed": "สร้างโน้ตจากบทสรุปนี้ไม่ได้",
+    "clipboardFailed": "โน้ตยาวเกินกว่าจะส่งผ่านลิงก์และใช้คลิปบอร์ดไม่ได้ จึงดาวน์โหลดแทน",
+    "savedToFolder": "บันทึกไว้ที่ {{path}} แล้ว",
+    "folderDenied": "ไม่ได้รับอนุญาตให้แก้ไขโฟลเดอร์ vault จึงดาวน์โหลดโน้ตแทน",
+    "folderFailed": "เขียนลงโฟลเดอร์ vault ไม่ได้ จึงดาวน์โหลดโน้ตแทน เลือกโฟลเดอร์ใหม่ใน การตั้งค่า → Obsidian",
+    "menuPickFolder": "เลือกโฟลเดอร์ vault เพื่อเริ่มต้น",
+    "folderGone": "โฟลเดอร์ vault ถูกย้ายหรือลบ จึงดาวน์โหลดโน้ตแทน เลือกโฟลเดอร์ใหม่อีกครั้ง",
+    "blocks": {
+      "keyNumbers": "ตัวเลขสำคัญ",
+      "steps": "ขั้นตอน",
+      "actions": "สิ่งที่ต้องทำ",
+      "table": "เปรียบเทียบ",
+      "timeline": "ไทม์ไลน์",
+      "diagram": "แผนภาพ",
+      "data": "ข้อมูล",
+      "details": "รายละเอียด"
+    },
+    "autoUpdated": "อัปเดต {{path}} แล้ว",
+    "autoEdited": "ไม่ได้อัปเดต: {{path}} ถูกแก้ไขใน Obsidian แล้ว",
+    "autoFailed": "บันทึกลงโฟลเดอร์ vault ไม่ได้ ตรวจสอบที่ การตั้งค่า → Obsidian",
+    "alreadySaved": "บันทึกไว้แล้วที่ {{path}}",
+    "waitingAccess": "ยังไม่ได้บันทึกลง Obsidian: Chrome ต้องให้คุณอนุญาตแก้ไขโฟลเดอร์ vault อีกครั้ง เลือก “Allow on every visit” แล้วจะไม่ถามอีก",
+    "allowAndSave": "อนุญาตและบันทึก"
   }
 }

@@ -236,7 +236,8 @@
     "appearance": "Apparence",
     "advanced": "Avancé",
     "about": "À propos",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "Résumez n’importe quelle page, gardez l’essentiel.",
@@ -298,5 +299,54 @@
       "Cliquez sur Generate token, copiez-le, collez-le ci-dessus, cliquez sur Vérifier, puis Enregistrer."
     ],
     "create": "Créer un jeton sur GitHub"
+  },
+  "obsidian": {
+    "heading": "Enregistrer dans Obsidian",
+    "intro": "Le menu Télécharger d’un résumé peut l’enregistrer comme note dans votre coffre Obsidian : des propriétés (titre, source, site, date, sujets, tags) et le résumé en Markdown simple, prêts pour la recherche, Dataview et Bases.",
+    "vault": "Coffre",
+    "vaultPlaceholder": "Vide : le coffre ouvert dans Obsidian",
+    "vaultHint": "Le nom du coffre tel qu’Obsidian l’affiche, ou son ID (sélecteur de coffres → Copy vault ID). L’emplacement du coffre sur le disque n’a pas d’importance.",
+    "folder": "Dossier dans le coffre",
+    "folderHint": "Un chemin dans le coffre, par exemple Siftlume ou Resources/Articles. Vide : à la racine du coffre.",
+    "fileName": "Nom du fichier",
+    "fileNameHint": "Utilisez {{date}}, {{title}} et {{site}}. Les caractères refusés par Obsidian sont retirés et le nom est coupé à 100 caractères.",
+    "headingLanguage": "Langue des titres",
+    "headingAuto": "Celle du résumé (si l’interface la propose)",
+    "tags": "Tags supplémentaires",
+    "tagsHint": "Séparés par des virgules. Chaque note reçoit aussi le tag article.",
+    "method": "Enregistrer via",
+    "methods": {
+      "folder": "Écrire dans le dossier du coffre",
+      "uri": "Ouvrir dans Obsidian",
+      "download": "Télécharger le .md"
+    },
+    "methodHints": {
+      "folder": "Écrit le fichier de la note directement dans le dossier de votre coffre sur cet ordinateur. Obsidian la voit tout seul.",
+      "uri": "Ouvre Obsidian et y crée la note. Le navigateur demande une fois s’il peut ouvrir Obsidian.",
+      "download": "Télécharge la note dans votre dossier Téléchargements ; déplacez-la vous-même dans le coffre. Fonctionne sans Obsidian sur cet ordinateur."
+    },
+    "howHeading": "Comment ça marche",
+    "how": [
+      "Rien n’est envoyé nulle part : la note est écrite dans le dossier de votre coffre, ou passée à l’app Obsidian de cet ordinateur par un lien obsidian://.",
+      "Une note existante n’est jamais écrasée : la nouvelle reçoit un numéro (Note 1.md).",
+      "Avec un lien obsidian://, une note longue passe par le presse-papiers : après l’enregistrement, il contient la note.",
+      "La note se termine par une section « Mes notes » vide pour vos propres réflexions."
+    ],
+    "vaultFolder": "Dossier du coffre",
+    "noVaultFolder": "Aucun dossier choisi",
+    "pickVaultFolder": "Choisir le dossier du coffre…",
+    "changeVaultFolder": "Changer…",
+    "vaultFolderHint": "Choisissez le dossier qui contient votre coffre (celui qui contient le dossier .obsidian). Le navigateur demande l’autorisation de le modifier ; après un redémarrage, il peut la redemander à l’enregistrement. Le dossier est retenu dès que vous le choisissez.",
+    "pickFailed": "Le navigateur n’a pas autorisé ce dossier. Choisissez un dossier dans vos documents ou vos projets.",
+    "openAfterSave": "Ouvrir la note dans Obsidian",
+    "openAfterSaveHint": "Après l’enregistrement, affiche la nouvelle note dans Obsidian.",
+    "notVaultRoot": "« {{name}} » n’a pas de dossier .obsidian : ce n’est peut-être pas le coffre lui-même. Les notes y sont écrites, mais Obsidian ne peut pas les ouvrir d’ici. Choisissez le dossier principal du coffre.",
+    "folderPickHint": "En tapant, choisissez un dossier de votre coffre dans la liste, ou tapez-en un nouveau : il est créé au premier enregistrement.",
+    "showFolders": "Afficher les dossiers du coffre",
+    "autoSave": "Enregistrer chaque résumé automatiquement",
+    "autoSaveHint": "Quand un résumé est prêt, sa note est écrite dans le coffre sans clic. L’affiner met à jour la même note, sauf si vous l’avez modifiée dans Obsidian.",
+    "accessNeeded": "Chrome n’autorise pas Siftlume à modifier ce dossier pour l’instant : il redemande une fois toutes les pages Siftlume fermées, ou après un redémarrage. S’il propose « Allow on every visit », choisissez-le.",
+    "allowFolder": "Autoriser",
+    "accessRefused": "La modification du dossier n’a pas été autorisée. Les résumés proposeront « Autoriser et enregistrer » d’ici là."
   }
 }

@@ -234,7 +234,8 @@
     "appearance": "外観",
     "advanced": "詳細設定",
     "about": "このアプリについて",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "どんなページも要約して、大事なところだけ残す。",
@@ -296,5 +297,54 @@
       "Generate token を押してコピーし、上に貼り付け、「確認」を押してから保存します。"
     ],
     "create": "GitHub でトークンを作成"
+  },
+  "obsidian": {
+    "heading": "Obsidian に保存",
+    "intro": "要約のダウンロードメニューから、Obsidian の保管庫にノートとして保存できます。プロパティ（タイトル、出典、サイト、日付、トピック、タグ）とプレーンな Markdown の要約で、検索や Dataview、Bases でそのまま使えます。",
+    "vault": "保管庫",
+    "vaultPlaceholder": "空欄にすると Obsidian で開いている保管庫",
+    "vaultHint": "Obsidian に表示される保管庫の名前、または ID（保管庫の切り替え → Copy vault ID）。保管庫がディスクのどこにあるかは関係ありません。",
+    "folder": "保管庫内のフォルダー",
+    "folderHint": "保管庫内のパス（例：Siftlume、Resources/Articles）。空欄なら保管庫の最上位に保存します。",
+    "fileName": "ファイル名",
+    "fileNameHint": "{{date}}、{{title}}、{{site}} が使えます。Obsidian で使えない文字は除かれ、100 文字で切られます。",
+    "headingLanguage": "見出しの言語",
+    "headingAuto": "要約と同じ（インターフェースにある言語の場合）",
+    "tags": "追加のタグ",
+    "tagsHint": "カンマ区切り。どのノートにも article タグが付きます。",
+    "method": "保存方法",
+    "methods": {
+      "folder": "保管庫フォルダーに書き込む",
+      "uri": "Obsidian で開く",
+      "download": ".md をダウンロード"
+    },
+    "methodHints": {
+      "folder": "このパソコンの保管庫フォルダーにノートのファイルを直接書き込みます。Obsidian が自動で読み込みます。",
+      "uri": "Obsidian を開いてノートを作成します。Obsidian を開くかどうか、ブラウザーが一度だけ確認します。",
+      "download": "ノートを「ダウンロード」フォルダーに保存します。保管庫へはご自身で移動してください。このパソコンに Obsidian がなくても使えます。"
+    },
+    "howHeading": "仕組み",
+    "how": [
+      "どこにも送信しません。ノートは保管庫フォルダーに書き込むか、obsidian:// リンクでこのパソコンの Obsidian アプリへ渡します。",
+      "既存のノートを上書きすることはありません。新しいノートには番号が付きます（Note 1.md）。",
+      "obsidian:// リンクでは長いノートをクリップボード経由で渡すため、保存後のクリップボードにはそのノートが入っています。",
+      "ノートの最後には、自分の考えを書くための空の「自分のメモ」があります。"
+    ],
+    "vaultFolder": "保管庫フォルダー",
+    "noVaultFolder": "フォルダー未選択",
+    "pickVaultFolder": "保管庫フォルダーを選ぶ…",
+    "changeVaultFolder": "変更…",
+    "vaultFolderHint": "保管庫のフォルダー（中に .obsidian フォルダーがあるもの）を選んでください。ブラウザーが編集の許可を求めます。再起動後は保存時にもう一度確認されることがあります。フォルダーは選んだ時点で記憶されます。",
+    "pickFailed": "ブラウザーがそのフォルダーを許可しませんでした。書類やプロジェクトの中のフォルダーを選んでください。",
+    "openAfterSave": "Obsidian でノートを開く",
+    "openAfterSaveHint": "保存後、新しいノートを Obsidian で表示します。",
+    "notVaultRoot": "「{{name}}」には .obsidian フォルダーがないため、保管庫そのものではない可能性があります。ノートは書き込まれますが、ここから Obsidian で開けません。保管庫の最上位フォルダーを選んでください。",
+    "folderPickHint": "入力すると保管庫のフォルダーが候補に出ます。新しい名前を入力すると、最初の保存時に作成されます。",
+    "showFolders": "保管庫のフォルダーを表示",
+    "autoSave": "要約を毎回自動で保存",
+    "autoSaveHint": "要約が終わるとノートが保管庫に書き込まれます（クリック不要）。要約を調整すると同じノートを更新します。ただし Obsidian でそのノートを編集した場合はそのままにします。",
+    "accessNeeded": "現在、Chrome は Siftlume にこのフォルダーの編集を許可していません。Siftlume のページをすべて閉じた後や再起動後は、もう一度確認されます。「Allow on every visit」が表示されたらそれを選んでください。",
+    "allowFolder": "許可",
+    "accessRefused": "フォルダーの編集が許可されませんでした。許可されるまで、要約ごとに「許可して保存」が表示されます。"
   }
 }

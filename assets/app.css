@@ -340,6 +340,15 @@ kbd {
   white-space: nowrap;
 }
 
+/* Several long choices (Obsidian's "Save as"): they wrap onto a second line in a narrow menu. */
+.segmented--wrap {
+  flex-wrap: wrap;
+}
+
+.segmented--wrap button {
+  flex: 1 1 auto;
+}
+
 .segmented button.active {
   background: var(--surface);
   color: var(--ink);
@@ -365,6 +374,14 @@ kbd {
 
 .banner--warn {
   background: var(--warn-bg);
+}
+
+/* Buttons at the end of a banner (Save to Obsidian: allow and save, dismiss). */
+.banner__actions {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
 }
 
 .toast {
@@ -2238,6 +2255,68 @@ button.ui-menu__item .ui-menu__hint {
 button.ui-menu__item:hover,
 button.ui-menu__item:focus-visible {
   background: var(--accent-soft);
+}
+
+/* First Save to Obsidian: where notes go, set up inside the Download menu. */
+.obsidian-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 12px;
+}
+
+.obsidian-setup__title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.obsidian-setup .field {
+  margin: 0;
+}
+
+.obsidian-setup .row {
+  justify-content: flex-end;
+}
+
+/* The picked vault folder's name, next to the Choose/Change button. */
+.obsidian-folder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.obsidian-access {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--warn-bg);
+}
+
+.obsidian-access .hint {
+  margin: 0;
+}
+
+.obsidian-access .btn {
+  flex: none;
+}
+
+.obsidian-folder.muted {
+  font-weight: 400;
+}
+
+.obsidian-setup .row .obsidian-folder + .btn,
+.settings-tabs__panel .obsidian-folder + .btn {
+  flex: none;
 }
 
 /* Radix marks the keyboard/hover item with data-highlighted, cmdk with data-selected. */

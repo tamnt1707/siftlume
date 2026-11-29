@@ -234,7 +234,8 @@
     "appearance": "外观",
     "advanced": "高级",
     "about": "关于",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "总结任何页面,只留下重要内容。",
@@ -296,5 +297,54 @@
       "点击 Generate token，复制并粘贴到上方，点击“检查”，然后保存。"
     ],
     "create": "在 GitHub 上创建令牌"
+  },
+  "obsidian": {
+    "heading": "保存到 Obsidian",
+    "intro": "摘要的“下载”菜单可以把它保存为 Obsidian 仓库中的一条笔记：属性（标题、来源、网站、日期、主题、标签）加上纯 Markdown 摘要，可直接用于搜索、Dataview 和 Bases。",
+    "vault": "仓库",
+    "vaultPlaceholder": "留空则使用 Obsidian 当前打开的仓库",
+    "vaultHint": "填写 Obsidian 中显示的仓库名称，或仓库 ID（仓库切换器 → Copy vault ID）。仓库在磁盘上的位置无关紧要。",
+    "folder": "仓库中的文件夹",
+    "folderHint": "仓库内的路径，例如 Siftlume 或 Resources/Articles。留空则保存在仓库根目录。",
+    "fileName": "文件名",
+    "fileNameHint": "可使用 {{date}}、{{title}} 和 {{site}}。Obsidian 不允许的字符会被去掉，名称最长 100 个字符。",
+    "headingLanguage": "标题语言",
+    "headingAuto": "与摘要相同（界面支持该语言时）",
+    "tags": "附加标签",
+    "tagsHint": "用逗号分隔。每条笔记还会带上 article 标签。",
+    "method": "保存方式",
+    "methods": {
+      "folder": "写入仓库文件夹",
+      "uri": "在 Obsidian 中打开",
+      "download": "下载 .md"
+    },
+    "methodHints": {
+      "folder": "把笔记文件直接写入本机的仓库文件夹，Obsidian 会自动识别。",
+      "uri": "打开 Obsidian 并在其中创建笔记。浏览器会询问一次是否打开 Obsidian。",
+      "download": "把笔记下载到“下载”文件夹，需要你自己移到仓库中。本机没有安装 Obsidian 也能用。"
+    },
+    "howHeading": "工作方式",
+    "how": [
+      "不会发送到任何地方：笔记写入你的仓库文件夹，或通过 obsidian:// 链接交给本机的 Obsidian 应用。",
+      "绝不会覆盖已有的笔记：新笔记会加上编号（Note 1.md）。",
+      "使用 obsidian:// 链接时，较长的笔记会通过剪贴板传递，所以保存后剪贴板里是这条笔记。",
+      "笔记末尾有一个空的“我的笔记”部分，留给你自己的想法。"
+    ],
+    "vaultFolder": "仓库文件夹",
+    "noVaultFolder": "尚未选择文件夹",
+    "pickVaultFolder": "选择仓库文件夹…",
+    "changeVaultFolder": "更改…",
+    "vaultFolderHint": "选择存放仓库的文件夹（里面有 .obsidian 文件夹）。浏览器会请求编辑权限；重启后保存时可能会再次询问。文件夹在选择后立即被记住。",
+    "pickFailed": "浏览器不允许使用该文件夹。请选择“文稿”或项目目录中的文件夹。",
+    "openAfterSave": "在 Obsidian 中打开笔记",
+    "openAfterSaveHint": "保存后在 Obsidian 中显示新笔记。",
+    "notVaultRoot": "“{{name}}”中没有 .obsidian 文件夹，可能不是仓库本身：笔记仍会写入，但无法从这里在 Obsidian 中打开。请选择仓库的顶层文件夹。",
+    "folderPickHint": "输入时可从列表中选择仓库里的文件夹，也可以输入新名称：首次保存时会创建。",
+    "showFolders": "显示仓库中的文件夹",
+    "autoSave": "自动保存每份摘要",
+    "autoSaveHint": "摘要完成后，笔记会自动写入仓库，无需点击。调整摘要会更新同一条笔记，除非你已在 Obsidian 中编辑过它。",
+    "accessNeeded": "Chrome 目前未允许 Siftlume 编辑此文件夹：关闭所有 Siftlume 页面或重启后会再次询问。如果出现“Allow on every visit”，请选择它。",
+    "allowFolder": "允许",
+    "accessRefused": "未获准编辑该文件夹。在获准之前，每份摘要都会提供“允许并保存”。"
   }
 }

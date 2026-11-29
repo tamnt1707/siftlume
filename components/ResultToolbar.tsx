@@ -17,7 +17,12 @@ import { OUTPUT_LANGUAGES, speechTagFor } from '@/lib/languages';
 import { markdownToSpeech, programToMarkdown } from '@/lib/markdown';
 import { summaryHtml } from '@/lib/export-html';
 import i18n from '@/lib/i18n';
-import { rememberLastUsed, type Settings, type SummaryLength } from '@/lib/settings';
+import { rememberLastUsed, saveObsidian, type Settings, type SummaryLength } from '@/lib/settings';
+import { buildNote, noteUri, openNoteUri } from '@/lib/obsidian';
+import { ensureWriteAccess, isVaultRoot } from '@/lib/vault-folder';
+import { saveToVault } from '@/lib/obsidian-save';
+import { effectiveMethod, normalizeObsidian, type ObsidianSettings } from '@/lib/obsidian-settings';
+import { ObsidianFields, useVaultFolder } from './ObsidianPanel';
 import { Icon } from './Icon';
 import { Select } from './Select';
 import { AUTO, resolveMode } from '@/lib/modes';
@@ -107,6 +112,10 @@ export function ResultToolbar({
   };
 
   const [saveOpen, setSaveOpen] = useState(false);
+  /** First Save to Obsidian: the setup (vault, folder) shown in the menu before sending. */
+  const [obsidianDraft, setObsidianDraft] = useState<ObsidianSettings | null>(null);
+  /** Loaded before the click: asking for write access needs the click's user activation. */
+  const vault = useVaultFolder();
   const container = usePortalContainer();
 
   const save = (blob: Blob, name: string) => {
@@ -116,6 +125,108 @@ export function ResultToolbar({
     a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  /** Opens an obsidian:// link; Chrome hands it to the app (asking once). */
+  const openLink = (uri: string) => {
+    const a = document.createElement('a');
+    a.href = uri;
+    a.click();
+  };
+
+  /**
+   * The note is written into the picked vault folder, or goes to Obsidian through an obsidian://
+   * link (a note too long for a link is put on the clipboard first and the link says so), or is
+   * downloaded. Whatever fails, the note is downloaded rather than lost.
+   */
+  const sendToObsidian = async (o: ObsidianSettings) => {
+    setSaveOpen(false);
+    setObsidianDraft(null);
+    let obsidianNote: ReturnType<typeof buildNote>;
+    try {
+      obsidianNote = buildNote({ program, prose: note, source: session.source, settings: o, outputLanguage: language });
+    } catch (e) {
+      console.error(e);
+      return notify(t('obsidian.buildFailed'));
+    }
+    const download = () =>
+      save(new Blob([obsidianNote.markdown], { type: 'text/markdown;charset=utf-8' }), obsidianNote.fileName);
+    const method = effectiveMethod(o.method, vault.supported);
+    if (method === 'download') {
+      download();
+      return notify(t('obsidian.downloaded'));
+    }
+    if (method === 'folder') {
+      const handle = vault.handle;
+      if (!handle) {
+        // Picked in another browser profile, or forgotten: choose it again.
+        setObsidianDraft({ ...o, method: 'folder' });
+        return setSaveOpen(true);
+      }
+      try {
+        // First await of the click: the permission prompt needs its user activation.
+        if (!(await ensureWriteAccess(handle))) {
+          download();
+          return notify(t('obsidian.folderDenied'));
+        }
+        // The session's own note is updated (or kept when nothing changed); one edited in
+        // Obsidian since is left alone and this click writes a new one.
+        const { path, status } = await saveToVault(handle, session.id, obsidianNote, 'new');
+        // Obsidian knows the vault by its root folder's name: a subfolder would not open.
+        if (o.openAfterSave && (await isVaultRoot(handle))) openLink(openNoteUri(handle.name, path));
+        const where = `${handle.name}/${path}.md`;
+        return notify(
+          status === 'updated'
+            ? t('obsidian.autoUpdated', { path: where })
+            : status === 'unchanged'
+              ? t('obsidian.alreadySaved', { path: where })
+              : t('obsidian.savedToFolder', { path: where }),
+        );
+      } catch (e) {
+        console.error(e);
+        const gone = ['NotFoundError', 'InvalidStateError'].includes((e as DOMException).name);
+        if (gone) {
+          // The folder was moved or deleted: choose it again; this note is downloaded meanwhile.
+          download();
+          notify(t('obsidian.folderGone'));
+          setObsidianDraft({ ...o, method: 'folder' });
+          return setSaveOpen(true);
+        }
+        download();
+        return notify(t('obsidian.folderFailed'));
+      }
+    }
+    const { uri, viaClipboard } = noteUri(o, obsidianNote);
+    try {
+      if (viaClipboard) await navigator.clipboard.writeText(obsidianNote.markdown);
+    } catch (e) {
+      // No clipboard (denied, or the panel lost focus): the note is not lost, it is downloaded.
+      console.error(e);
+      download();
+      return notify(t('obsidian.clipboardFailed'));
+    }
+    openLink(uri);
+    notify(viaClipboard ? t('obsidian.sentClipboard') : t('obsidian.sent'));
+  };
+
+  /** Where the next note goes, for the menu. */
+  const menuHint = () => {
+    const o = settings.obsidian;
+    const method = effectiveMethod(o.method, vault.supported);
+    if (method === 'download') return t('obsidian.menuDownload');
+    if (method === 'folder' && !vault.handle) return t('obsidian.menuPickFolder');
+    const where = method === 'folder' ? vault.handle!.name : o.vault || t('obsidian.openVault');
+    return t('obsidian.menuTarget', { target: [where, o.folder].filter(Boolean).join(' / ') });
+  };
+
+  const startObsidian = () => {
+    if (settings.obsidian.configured) return void sendToObsidian(settings.obsidian);
+    // First time on Chromium: writing into the vault folder is the suggested way.
+    setObsidianDraft({
+      ...settings.obsidian,
+      method: vault.supported ? 'folder' : settings.obsidian.method,
+      configured: true,
+    });
   };
 
   const download = (format: 'md' | 'html') => {
@@ -226,7 +337,14 @@ export function ResultToolbar({
           <Icon icon={Copy01Icon} size={16} />
           <span>{t('toolbar.copyShort')}</span>
         </button>
-        <Popover.Root open={saveOpen} onOpenChange={setSaveOpen}>
+        <Popover.Root
+          open={saveOpen}
+          onOpenChange={(open) => {
+            setSaveOpen(open);
+            if (open) vault.refresh();
+            else setObsidianDraft(null);
+          }}
+        >
           <Popover.Trigger className="tool-btn" disabled={!program} title={t('toolbar.download')}>
             <Icon icon={Download04Icon} size={16} />
             <span>{t('toolbar.downloadShort')}</span>
@@ -234,20 +352,59 @@ export function ResultToolbar({
           </Popover.Trigger>
           <Popover.Portal container={container}>
             <Popover.Content className="ui-menu" align="end" sideOffset={6} collisionPadding={8}>
-              <div className="ui-menu__viewport" role="menu">
-                {(['html', 'md'] as const).map((format) => (
-                  <button
-                    key={format}
-                    type="button"
-                    role="menuitem"
-                    className="ui-menu__item"
-                    onClick={() => download(format)}
-                  >
-                    <span className="ui-menu__label">{t(`toolbar.formats.${format}.title`)}</span>
-                    <span className="ui-menu__hint">{t(`toolbar.formats.${format}.desc`)}</span>
+              {obsidianDraft ? (
+                <form
+                  className="obsidian-setup"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const o = normalizeObsidian(obsidianDraft);
+                    void saveObsidian(o);
+                    void sendToObsidian(o);
+                  }}
+                >
+                  <p className="obsidian-setup__title">{t('obsidian.setupTitle')}</p>
+                  <ObsidianFields
+                    compact
+                    vault={vault}
+                    value={obsidianDraft}
+                    onChange={(patch) => setObsidianDraft({ ...obsidianDraft, ...patch })}
+                  />
+                  <p className="hint">{t('obsidian.setupMore')}</p>
+                  <div className="row">
+                    <button type="button" className="btn" onClick={() => setObsidianDraft(null)}>
+                      {t('obsidian.cancel')}
+                    </button>
+                    <button
+                      type="submit"
+                      className="btn btn--primary"
+                      disabled={obsidianDraft.method === 'folder' && vault.supported && !vault.handle}
+                    >
+                      {t('obsidian.saveAndSend')}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="ui-menu__viewport" role="menu">
+                  {(['html', 'md'] as const).map((format) => (
+                    <button
+                      key={format}
+                      type="button"
+                      role="menuitem"
+                      className="ui-menu__item"
+                      onClick={() => download(format)}
+                    >
+                      <span className="ui-menu__label">{t(`toolbar.formats.${format}.title`)}</span>
+                      <span className="ui-menu__hint">{t(`toolbar.formats.${format}.desc`)}</span>
+                    </button>
+                  ))}
+                  <button type="button" role="menuitem" className="ui-menu__item" onClick={startObsidian}>
+                    <span className="ui-menu__label">{t('obsidian.menuTitle')}</span>
+                    <span className="ui-menu__hint">
+                      {!settings.obsidian.configured ? t('obsidian.menuDesc') : menuHint()}
+                    </span>
                   </button>
-                ))}
-              </div>
+                </div>
+              )}
             </Popover.Content>
           </Popover.Portal>
         </Popover.Root>

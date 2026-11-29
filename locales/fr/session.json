@@ -317,5 +317,48 @@
   },
   "related": {
     "title": "Vous avez déjà lu sur ce sujet :"
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "Points clés",
+      "quotes": "Citations",
+      "notes": "Mes notes"
+    },
+    "menuTitle": "Obsidian (note .md)",
+    "menuDesc": "Une note avec ses propriétés dans votre coffre Obsidian",
+    "menuTarget": "Dans {{target}}",
+    "openVault": "le coffre ouvert",
+    "setupTitle": "Où enregistrer les notes ?",
+    "setupMore": "Le nom du fichier, les tags et la langue des titres sont dans Réglages → Obsidian.",
+    "saveAndSend": "Enregistrer et envoyer",
+    "cancel": "Annuler",
+    "sent": "Envoyée dans Obsidian.",
+    "sentClipboard": "Envoyée dans Obsidian. La note était longue et est passée par le presse-papiers : il contient maintenant la note.",
+    "downloaded": "Téléchargée en note. Déplacez-la dans votre coffre.",
+    "menuDownload": "Télécharge une note .md à déplacer dans votre coffre",
+    "buildFailed": "Impossible de créer une note à partir de ce résumé.",
+    "clipboardFailed": "La note était trop longue pour un lien et le presse-papiers n’était pas disponible : elle a été téléchargée.",
+    "savedToFolder": "Enregistrée dans {{path}}.",
+    "folderDenied": "La modification du dossier du coffre n’a pas été autorisée : la note a été téléchargée.",
+    "folderFailed": "Impossible d’écrire dans le dossier du coffre : la note a été téléchargée. Choisissez à nouveau le dossier dans Réglages → Obsidian.",
+    "menuPickFolder": "Choisissez le dossier de votre coffre pour commencer",
+    "folderGone": "Le dossier du coffre a été déplacé ou supprimé : la note a été téléchargée. Choisissez à nouveau le dossier.",
+    "blocks": {
+      "keyNumbers": "Chiffres clés",
+      "steps": "Étapes",
+      "actions": "À faire",
+      "table": "Comparaison",
+      "timeline": "Chronologie",
+      "diagram": "Schéma",
+      "data": "Données",
+      "details": "Détails"
+    },
+    "autoUpdated": "{{path}} mise à jour.",
+    "autoEdited": "Non mise à jour : {{path}} a été modifiée dans Obsidian.",
+    "autoFailed": "Impossible d’enregistrer dans le dossier du coffre. Vérifiez-le dans Réglages → Obsidian.",
+    "alreadySaved": "Déjà enregistrée sous {{path}}.",
+    "waitingAccess": "Pas encore enregistrée dans Obsidian : Chrome a besoin de votre accord pour modifier à nouveau le dossier du coffre. Choisissez « Allow on every visit » et il ne demandera plus.",
+    "allowAndSave": "Autoriser et enregistrer"
   }
 }

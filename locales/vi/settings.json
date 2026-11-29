@@ -234,7 +234,8 @@
     "appearance": "Giao diện",
     "advanced": "Nâng cao",
     "about": "Giới thiệu",
-    "github": "GitHub"
+    "github": "GitHub",
+    "obsidian": "Obsidian"
   },
   "about": {
     "tagline": "Tóm tắt mọi trang, giữ lại những gì quan trọng.",
@@ -296,5 +297,54 @@
       "Bấm Generate token, sao chép, dán vào ô ở trên, bấm Kiểm tra rồi Lưu."
     ],
     "create": "Tạo token trên GitHub"
+  },
+  "obsidian": {
+    "heading": "Lưu vào Obsidian",
+    "intro": "Menu Tải về trên bản tóm tắt có thể lưu nó thành một note trong vault Obsidian của bạn: thuộc tính (tiêu đề, nguồn, trang, ngày, chủ đề, tag) và bản tóm tắt bằng Markdown thuần, tìm kiếm, Dataview và Bases đều đọc được.",
+    "vault": "Vault",
+    "vaultPlaceholder": "Để trống để dùng vault Obsidian đang mở",
+    "vaultHint": "Tên vault như Obsidian hiển thị, hoặc ID của nó (bộ chọn vault → Copy vault ID). Vault nằm ở đâu trên ổ đĩa không quan trọng.",
+    "folder": "Thư mục trong vault",
+    "folderHint": "Đường dẫn bên trong vault, ví dụ Siftlume hoặc Resources/Articles. Để trống thì lưu ở thư mục gốc của vault.",
+    "fileName": "Tên file",
+    "fileNameHint": "Dùng {{date}}, {{title}} và {{site}}. Ký tự Obsidian không cho phép sẽ bị bỏ, tên dài quá 100 ký tự sẽ bị cắt.",
+    "headingLanguage": "Ngôn ngữ heading",
+    "headingAuto": "Giống bản tóm tắt (nếu giao diện có ngôn ngữ đó)",
+    "tags": "Tag thêm",
+    "tagsHint": "Cách nhau bằng dấu phẩy. Note nào cũng có thêm tag article.",
+    "method": "Lưu bằng",
+    "methods": {
+      "folder": "Ghi vào thư mục vault",
+      "uri": "Mở trong Obsidian",
+      "download": "Tải file .md"
+    },
+    "methodHints": {
+      "folder": "Ghi thẳng file note vào thư mục vault trên máy này. Obsidian tự nhận note mới.",
+      "uri": "Mở Obsidian và tạo note trong đó. Trình duyệt sẽ hỏi một lần có mở Obsidian không.",
+      "download": "Tải note về thư mục Downloads; bạn tự chuyển nó vào vault. Dùng được cả khi máy này không cài Obsidian."
+    },
+    "howHeading": "Cách hoạt động",
+    "how": [
+      "Không gửi đi đâu cả: note được ghi vào thư mục vault của bạn, hoặc chuyển sang ứng dụng Obsidian trên máy này qua một link obsidian://.",
+      "Không bao giờ ghi đè một note đã có: note mới được thêm số (Note 1.md).",
+      "Khi dùng link obsidian://, note dài được chuyển qua clipboard, nên sau khi lưu, clipboard sẽ chứa note đó.",
+      "Cuối note có mục “Ghi chú của mình” để trống cho suy nghĩ của bạn."
+    ],
+    "vaultFolder": "Thư mục vault",
+    "noVaultFolder": "Chưa chọn thư mục",
+    "pickVaultFolder": "Chọn thư mục vault…",
+    "changeVaultFolder": "Đổi…",
+    "vaultFolderHint": "Chọn thư mục chứa vault của bạn (thư mục có thư mục .obsidian bên trong). Trình duyệt sẽ hỏi cho phép chỉnh sửa thư mục này; sau khi khởi động lại, có thể hỏi lại khi bạn lưu. Thư mục được ghi nhớ ngay khi bạn chọn.",
+    "pickFailed": "Trình duyệt không cho dùng thư mục đó. Hãy chọn một thư mục nằm trong Documents hoặc thư mục dự án.",
+    "openAfterSave": "Mở note trong Obsidian",
+    "openAfterSaveHint": "Sau khi lưu, mở note mới trong Obsidian.",
+    "notVaultRoot": "“{{name}}” không có thư mục .obsidian nên có thể không phải chính vault: note vẫn được ghi vào, nhưng Obsidian không mở được từ đây. Hãy chọn thư mục gốc của vault.",
+    "folderPickHint": "Gõ để chọn một thư mục có sẵn trong vault từ danh sách, hoặc gõ tên mới: thư mục sẽ được tạo ở lần lưu đầu tiên.",
+    "showFolders": "Hiện các thư mục trong vault",
+    "autoSave": "Tự động lưu mỗi bản tóm tắt",
+    "autoSaveHint": "Tóm tắt xong là note được ghi vào vault, không cần bấm gì. Refine hay đổi bản tóm tắt sẽ cập nhật đúng note đó, trừ khi bạn đã sửa note trong Obsidian.",
+    "accessNeeded": "Hiện Chrome chưa cho Siftlume chỉnh sửa thư mục này: Chrome hỏi lại sau khi mọi trang Siftlume đã đóng, hoặc sau khi khởi động lại. Nếu có lựa chọn “Allow on every visit” thì chọn nó.",
+    "allowFolder": "Cho phép",
+    "accessRefused": "Chưa được phép chỉnh sửa thư mục. Bản tóm tắt sẽ có nút “Cho phép và lưu” cho tới khi được phép."
   }
 }

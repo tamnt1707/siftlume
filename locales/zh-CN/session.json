@@ -293,5 +293,48 @@
   },
   "related": {
     "title": "你之前读过相关内容："
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "要点",
+      "quotes": "引文",
+      "notes": "我的笔记"
+    },
+    "menuTitle": "Obsidian（.md 笔记）",
+    "menuDesc": "带属性的笔记，存入你的 Obsidian 仓库",
+    "menuTarget": "存入 {{target}}",
+    "openVault": "当前打开的仓库",
+    "setupTitle": "笔记存到哪里？",
+    "setupMore": "文件名、标签和标题语言在 设置 → Obsidian 中。",
+    "saveAndSend": "保存并发送",
+    "cancel": "取消",
+    "sent": "已发送到 Obsidian。",
+    "sentClipboard": "已发送到 Obsidian。笔记较长，因此通过剪贴板发送：剪贴板里现在是这条笔记。",
+    "downloaded": "已下载为笔记，请把它移到你的仓库中。",
+    "menuDownload": "下载 .md 笔记，再移到你的仓库",
+    "buildFailed": "无法根据这份摘要生成笔记。",
+    "clipboardFailed": "笔记太长，无法通过链接发送，剪贴板也不可用，因此已改为下载。",
+    "savedToFolder": "已保存到 {{path}}。",
+    "folderDenied": "未获准编辑仓库文件夹，因此已改为下载笔记。",
+    "folderFailed": "无法写入仓库文件夹，因此已改为下载笔记。请在 设置 → Obsidian 中重新选择文件夹。",
+    "menuPickFolder": "先选择仓库文件夹",
+    "folderGone": "仓库文件夹已被移动或删除，因此已下载笔记。请重新选择文件夹。",
+    "blocks": {
+      "keyNumbers": "关键数据",
+      "steps": "步骤",
+      "actions": "待办",
+      "table": "对比",
+      "timeline": "时间线",
+      "diagram": "示意图",
+      "data": "数据",
+      "details": "详情"
+    },
+    "autoUpdated": "已更新 {{path}}。",
+    "autoEdited": "未更新：{{path}} 已在 Obsidian 中编辑过。",
+    "autoFailed": "无法保存到仓库文件夹。请在 设置 → Obsidian 中检查。",
+    "alreadySaved": "已保存为 {{path}}。",
+    "waitingAccess": "尚未保存到 Obsidian：Chrome 需要你再次允许编辑仓库文件夹。选择“Allow on every visit”后就不会再问。",
+    "allowAndSave": "允许并保存"
   }
 }

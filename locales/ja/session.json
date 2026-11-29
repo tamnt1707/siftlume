@@ -293,5 +293,48 @@
   },
   "related": {
     "title": "この話題で以前読んだもの："
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "要点",
+      "quotes": "引用",
+      "notes": "自分のメモ"
+    },
+    "menuTitle": "Obsidian（.md ノート）",
+    "menuDesc": "プロパティ付きのノートを Obsidian の保管庫に",
+    "menuTarget": "保存先：{{target}}",
+    "openVault": "開いている保管庫",
+    "setupTitle": "ノートの保存先は？",
+    "setupMore": "ファイル名、タグ、見出しの言語は 設定 → Obsidian にあります。",
+    "saveAndSend": "保存して送る",
+    "cancel": "キャンセル",
+    "sent": "Obsidian に送りました。",
+    "sentClipboard": "Obsidian に送りました。ノートが長いためクリップボード経由で送ったので、クリップボードにはこのノートが入っています。",
+    "downloaded": "ノートとしてダウンロードしました。保管庫に移動してください。",
+    "menuDownload": ".md ノートをダウンロードして保管庫に移動",
+    "buildFailed": "この要約からノートを作成できませんでした。",
+    "clipboardFailed": "ノートがリンクで送るには長すぎ、クリップボードも使えなかったため、代わりにダウンロードしました。",
+    "savedToFolder": "{{path}} に保存しました。",
+    "folderDenied": "保管庫フォルダーの編集が許可されなかったため、代わりにダウンロードしました。",
+    "folderFailed": "保管庫フォルダーに書き込めなかったため、代わりにダウンロードしました。設定 → Obsidian でフォルダーを選び直してください。",
+    "menuPickFolder": "まず保管庫フォルダーを選んでください",
+    "folderGone": "保管庫フォルダーが移動または削除されたため、ノートをダウンロードしました。フォルダーを選び直してください。",
+    "blocks": {
+      "keyNumbers": "主な数値",
+      "steps": "手順",
+      "actions": "やること",
+      "table": "比較",
+      "timeline": "タイムライン",
+      "diagram": "図",
+      "data": "データ",
+      "details": "詳細"
+    },
+    "autoUpdated": "{{path}} を更新しました。",
+    "autoEdited": "{{path}} は Obsidian で編集されているため更新しませんでした。",
+    "autoFailed": "保管庫フォルダーに保存できませんでした。設定 → Obsidian を確認してください。",
+    "alreadySaved": "{{path}} に保存済みです。",
+    "waitingAccess": "まだ Obsidian に保存していません。保管庫フォルダーの編集を Chrome がもう一度確認しています。「Allow on every visit」を選ぶと、以後は確認されません。",
+    "allowAndSave": "許可して保存"
   }
 }

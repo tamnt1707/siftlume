@@ -305,5 +305,48 @@
   },
   "related": {
     "title": "You read about this before:"
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "Key points",
+      "quotes": "Quotes",
+      "notes": "My notes"
+    },
+    "menuTitle": "Obsidian (.md note)",
+    "menuDesc": "A note with properties in your Obsidian vault",
+    "menuTarget": "Into {{target}}",
+    "openVault": "the open vault",
+    "setupTitle": "Where should notes go?",
+    "setupMore": "File name, tags and heading language are in Settings → Obsidian.",
+    "saveAndSend": "Save and send",
+    "cancel": "Cancel",
+    "sent": "Sent to Obsidian.",
+    "sentClipboard": "Sent to Obsidian. The note was long, so it went through your clipboard: the clipboard now holds the note.",
+    "downloaded": "Downloaded as a note. Move it into your vault.",
+    "menuDownload": "Downloads a .md note to move into your vault",
+    "buildFailed": "Could not make a note from this summary.",
+    "clipboardFailed": "The note was too long for a link and the clipboard was not available, so it was downloaded instead.",
+    "savedToFolder": "Saved to {{path}}.",
+    "folderDenied": "Editing the vault folder was not allowed, so the note was downloaded instead.",
+    "folderFailed": "Could not write into the vault folder, so the note was downloaded instead. Choose the folder again in Settings → Obsidian.",
+    "menuPickFolder": "Choose your vault folder to start",
+    "folderGone": "The vault folder was moved or removed, so the note was downloaded. Choose the folder again.",
+    "blocks": {
+      "keyNumbers": "Key figures",
+      "steps": "Steps",
+      "actions": "To do",
+      "table": "Comparison",
+      "timeline": "Timeline",
+      "diagram": "Diagram",
+      "data": "Data",
+      "details": "Details"
+    },
+    "autoUpdated": "Updated {{path}}.",
+    "autoEdited": "Not updated: {{path}} was edited in Obsidian.",
+    "autoFailed": "Could not save to the vault folder. Check it in Settings → Obsidian.",
+    "alreadySaved": "Already saved as {{path}}.",
+    "waitingAccess": "Not saved to Obsidian yet: Chrome needs your OK to edit the vault folder again. Choose “Allow on every visit” and it stops asking.",
+    "allowAndSave": "Allow and save"
   }
 }

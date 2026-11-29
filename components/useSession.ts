@@ -26,6 +26,11 @@ export function useSession(settings: Settings) {
   const [error, setError] = useState<string | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
   /**
+   * Counts summaries written by a run here (a new summary, a re-run, a refinement), not questions,
+   * stops, errors or sessions reopened from history: Save to Obsidian saves on each one.
+   */
+  const [revision, setRevision] = useState(0);
+  /**
    * Deep read from the start screen, waiting for access to the sites of the links the AI picked:
    * Chrome only asks during a click, and the click that started it is long over by then.
    */
@@ -90,6 +95,7 @@ export function useSession(settings: Settings) {
           summary: writeStored(res.program, { note: res.prose }),
           updatedAt: Date.now(),
         });
+        setRevision((r) => r + 1);
         void countSummary();
       } catch (e) {
         if (!ctrl.signal.aborted) setError(describeError(e, settingsRef.current));
@@ -272,6 +278,7 @@ export function useSession(settings: Settings) {
           summary: writeStored(res.program, { formState: context.formState, note: res.prose }),
           updatedAt: Date.now(),
         });
+        setRevision((r) => r + 1);
       } catch (e) {
         if (!ctrl.signal.aborted) setError(describeError(e, settingsRef.current));
       } finally {
@@ -393,6 +400,7 @@ export function useSession(settings: Settings) {
     session,
     phase,
     streamRaw,
+    revision,
     pendingQuestion,
     error,
     warning,

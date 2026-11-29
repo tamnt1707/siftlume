@@ -63,6 +63,7 @@ TOOLS
 • Jump to a quoted passage or a figure's source in the original page, or in the source text for PDFs and files
 • Highlight: every passage the summary draws on, marked at once in your highlighter color
 • Summarize a page again and see what changed since your last read
+• Save summaries to your Obsidian vault as notes, by hand or automatically after each one; refining a summary updates its note
 • Search every past summary, or ask a question answered from what you have read
 • See earlier summaries on the same topic when you read something new
 
@@ -74,6 +75,7 @@ No key? Download a small AI model once from Settings and it runs inside the brow
 PRIVATE BY DESIGN
 • No account, no analytics, no tracking
 • Keys, settings, history and downloaded models stay in your browser
+• Notes are written only into the vault folder you choose, after you allow it
 • A page is read only when you ask for a summary
 
 Side panel or full-page tab, light or dark mode, your own colors, and an interface in 12 languages.

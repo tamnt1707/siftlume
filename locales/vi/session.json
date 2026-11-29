@@ -293,5 +293,48 @@
   },
   "related": {
     "title": "Bạn từng đọc về chủ đề này:"
+  },
+  "obsidian": {
+    "headings": {
+      "tldr": "TL;DR",
+      "keyPoints": "Ý chính",
+      "quotes": "Trích dẫn",
+      "notes": "Ghi chú của mình"
+    },
+    "menuTitle": "Obsidian (note .md)",
+    "menuDesc": "Một note có thuộc tính trong vault Obsidian của bạn",
+    "menuTarget": "Vào {{target}}",
+    "openVault": "vault đang mở",
+    "setupTitle": "Lưu note vào đâu?",
+    "setupMore": "Tên file, tag và ngôn ngữ heading nằm ở Cài đặt → Obsidian.",
+    "saveAndSend": "Lưu và gửi",
+    "cancel": "Hủy",
+    "sent": "Đã gửi sang Obsidian.",
+    "sentClipboard": "Đã gửi sang Obsidian. Note dài nên được chuyển qua clipboard: clipboard của bạn giờ đang chứa note này.",
+    "downloaded": "Đã tải note về. Hãy chuyển nó vào vault của bạn.",
+    "menuDownload": "Tải về một note .md để chuyển vào vault",
+    "buildFailed": "Không tạo được note từ bản tóm tắt này.",
+    "clipboardFailed": "Note quá dài để gửi qua link và không dùng được clipboard, nên note đã được tải về thay thế.",
+    "savedToFolder": "Đã lưu vào {{path}}.",
+    "folderDenied": "Không được phép chỉnh sửa thư mục vault, nên note đã được tải về thay thế.",
+    "folderFailed": "Không ghi được vào thư mục vault, nên note đã được tải về thay thế. Hãy chọn lại thư mục ở Cài đặt → Obsidian.",
+    "menuPickFolder": "Chọn thư mục vault để bắt đầu",
+    "folderGone": "Thư mục vault đã bị chuyển hoặc xoá, nên note đã được tải về. Hãy chọn lại thư mục.",
+    "blocks": {
+      "keyNumbers": "Số liệu chính",
+      "steps": "Các bước",
+      "actions": "Việc cần làm",
+      "table": "So sánh",
+      "timeline": "Dòng thời gian",
+      "diagram": "Sơ đồ",
+      "data": "Số liệu",
+      "details": "Chi tiết"
+    },
+    "autoUpdated": "Đã cập nhật {{path}}.",
+    "autoEdited": "Không cập nhật: {{path}} đã được sửa trong Obsidian.",
+    "autoFailed": "Không lưu được vào thư mục vault. Kiểm tra ở Cài đặt → Obsidian.",
+    "alreadySaved": "Đã lưu sẵn ở {{path}}.",
+    "waitingAccess": "Chưa lưu vào Obsidian: Chrome cần bạn cho phép lại việc chỉnh sửa thư mục vault. Chọn “Allow on every visit” để không bị hỏi lại.",
+    "allowAndSave": "Cho phép và lưu"
   }
 }

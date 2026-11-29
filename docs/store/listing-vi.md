@@ -71,6 +71,7 @@ CÔNG CỤ
 • Bấm vào trích dẫn hoặc con số để nhảy tới đúng đoạn trong trang gốc, hoặc trong văn bản nguồn với PDF và tệp
 • Tô trang: đánh dấu cùng lúc mọi đoạn mà bản tóm tắt dựa vào, bằng màu bút dạ của bạn
 • Tóm tắt lại một trang và xem có gì thay đổi từ lần đọc trước
+• Lưu bản tóm tắt thành note trong vault Obsidian, bấm tay hoặc tự động sau mỗi bài; tinh chỉnh bản tóm tắt thì note được cập nhật theo
 • Tìm trong mọi bản tóm tắt đã đọc (gõ không dấu vẫn tìm được), hoặc hỏi AI dựa trên những gì bạn đã đọc
 • Gợi ý các bản tóm tắt cũ cùng chủ đề khi bạn đọc bài mới
 
@@ -82,6 +83,7 @@ Chưa có khóa? Tải một model AI nhỏ trong Cài đặt, chỉ một lần
 RIÊNG TƯ NGAY TỪ THIẾT KẾ
 • Không cần tài khoản, không thống kê, không theo dõi
 • Khóa API, cài đặt, lịch sử và model đã tải chỉ nằm trong trình duyệt của bạn
+• Note chỉ được ghi vào thư mục vault bạn chọn, sau khi bạn cho phép
 • Trang web chỉ được đọc khi bạn yêu cầu tóm tắt
 
 Xem ở bảng bên cạnh trang hoặc mở tab toàn màn hình, chế độ sáng hoặc tối, tự chọn màu, giao diện 12 ngôn ngữ trong đó có tiếng Việt.

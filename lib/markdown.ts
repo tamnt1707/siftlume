@@ -16,13 +16,19 @@ import {
   VERDICTS,
   weightedScores,
 } from './library';
-import { t } from './i18n';
+import i18n, { t } from './i18n';
 
 /**
  * Converts a rendered summary (OpenUI Lang program) to Markdown for copy, download and
  * text-to-speech. Charts become data tables, diagrams become ```mermaid blocks, checklists become
  * task lists. Follow-up suggestions and empty or unknown blocks are skipped.
  */
+
+/**
+ * Translates block labels (Pros, min read…) while rendering. Normally the interface language;
+ * nodesToMarkdown switches it for the duration of one synchronous render.
+ */
+let tr: typeof t = t;
 
 const parser = createParser(library.toJSONSchema(), ROOT);
 
@@ -88,7 +94,7 @@ function render(node: unknown, level: number): string {
     case 'Card':
       return render(p.children, level);
     case 'SummaryHero': {
-      const meta = [str(p.source), p.readMinutes ? t('session:genui.minRead', { count: Number(p.readMinutes) }) : '']
+      const meta = [str(p.source), p.readMinutes ? tr('session:genui.minRead', { count: Number(p.readMinutes) }) : '']
         .filter(Boolean)
         .join(', ');
       return [`# ${str(p.title)}`, meta && `_${meta}_`, `> **TL;DR** ${str(p.tldr)}`].filter(Boolean).join('\n\n');
@@ -124,20 +130,20 @@ function render(node: unknown, level: number): string {
       return (
         heading(p.heading) +
         [
-          `**${t('session:genui.pros')}**`,
+          `**${tr('session:genui.pros')}**`,
           ...list(p.pros).map((x) => `- ${str(x)}`),
           '',
-          `**${t('session:genui.cons')}**`,
+          `**${tr('session:genui.cons')}**`,
           ...list(p.cons).map((x) => `- ${str(x)}`),
         ].join('\n')
       );
     case 'Verdict':
-      return `**${str(p.label) || t('session:export.verdict')}: ${str(p.score)}/${str(p.max)}** — ${str(p.summary)}`;
+      return `**${str(p.label) || tr('session:export.verdict')}: ${str(p.score)}/${str(p.max)}** — ${str(p.summary)}`;
     case 'BarList':
       return (
         heading(p.heading) +
         table(
-          ['', t('session:export.value')],
+          ['', tr('session:export.value')],
           list(p.items)
             .map(props)
             .map((b) => [b.label, b.display ?? b.value]),
@@ -145,8 +151,8 @@ function render(node: unknown, level: number): string {
       );
     case 'ChartSources': {
       const points = list(p.points).map(props);
-      return `**${t('session:genui.chartSources', { count: points.length })}**\n\n${table(
-        ['', t('session:export.value'), t('session:export.source')],
+      return `**${tr('session:genui.chartSources', { count: points.length })}**\n\n${table(
+        ['', tr('session:export.value'), tr('session:export.source')],
         points.map((x) => [x.label, x.value, x.quote ? `“${str(x.quote)}”` : '']),
       )}`;
     }
@@ -204,7 +210,7 @@ function render(node: unknown, level: number): string {
           .map(props)
           .map((x) =>
             [
-              `**${str(x.name)}**: ${str(x.price)}${x.period ? ` ${str(x.period)}` : ''}${x.recommended ? ` (${t('session:genui.recommended')})` : ''}`,
+              `**${str(x.name)}**: ${str(x.price)}${x.period ? ` ${str(x.period)}` : ''}${x.recommended ? ` (${tr('session:genui.recommended')})` : ''}`,
               x.note ? `  ${str(x.note)}` : '',
               ...list(x.features).map((f) => `  - ${str(f)}`),
             ]
@@ -221,7 +227,7 @@ function render(node: unknown, level: number): string {
           .map(props)
           .map(
             (x) =>
-              `- **${t(`session:genui.risk.${pick(x.level, RISK_LEVELS, 'medium')}`)}**: ${str(x.title)}${x.detail ? ` — ${str(x.detail)}` : ''}`,
+              `- **${tr(`session:genui.risk.${pick(x.level, RISK_LEVELS, 'medium')}`)}**: ${str(x.title)}${x.detail ? ` — ${str(x.detail)}` : ''}`,
           )
           .join('\n')
       );
@@ -232,7 +238,7 @@ function render(node: unknown, level: number): string {
           .map(props)
           .map(
             (x) =>
-              `- ${str(x.claim)} — **${t(`session:genui.claim.${pick(x.status, CLAIM_STATUSES, 'unsupported')}`)}**${x.evidence ? `: ${str(x.evidence)}` : ''}`,
+              `- ${str(x.claim)} — **${tr(`session:genui.claim.${pick(x.status, CLAIM_STATUSES, 'unsupported')}`)}**${x.evidence ? `: ${str(x.evidence)}` : ''}`,
           )
           .join('\n')
       );
@@ -244,9 +250,9 @@ function render(node: unknown, level: number): string {
           .map((x) => {
             const status = x.status ? pick(x.status, ACTION_STATUSES, 'todo') : 'todo';
             const meta = [
-              x.owner ? `${t('session:genui.action.owner')}: ${str(x.owner)}` : '',
-              x.due ? `${t('session:genui.action.due')}: ${str(x.due)}` : '',
-              status !== 'todo' && status !== 'done' ? t(`session:genui.action.status.${status}`) : '',
+              x.owner ? `${tr('session:genui.action.owner')}: ${str(x.owner)}` : '',
+              x.due ? `${tr('session:genui.action.due')}: ${str(x.due)}` : '',
+              status !== 'todo' && status !== 'done' ? tr(`session:genui.action.status.${status}`) : '',
             ].filter(Boolean);
             return `- [${status === 'done' ? 'x' : ' '}] ${str(x.task)}${meta.length ? ` (${meta.join(' · ')})` : ''}`;
           })
@@ -266,16 +272,16 @@ function render(node: unknown, level: number): string {
             const fix = x.fix
               ? /\n|[;{}()=]/.test(str(x.fix))
                 ? `\n\n  \`\`\`\n  ${str(x.fix).replace(/\n/g, '\n  ')}\n  \`\`\``
-                : `\n  ${t('session:genui.finding.fix')} ${str(x.fix)}`
+                : `\n  ${tr('session:genui.finding.fix')} ${str(x.fix)}`
               : '';
-            return `- **${t(`session:genui.finding.${pick(x.severity, FINDING_SEVERITIES, 'minor')}`)}**: ${str(x.title)}${where}${x.why ? `\n  ${str(x.why)}` : ''}${fix}`;
+            return `- **${tr(`session:genui.finding.${pick(x.severity, FINDING_SEVERITIES, 'minor')}`)}**: ${str(x.title)}${where}${x.why ? `\n  ${str(x.why)}` : ''}${fix}`;
           })
           .join('\n')
       );
     case 'Ingredients':
       return (
         heading(p.heading) +
-        `_${t('session:genui.ingredients.servings', { count: Number(p.servings) || 1 })}_\n\n` +
+        `_${tr('session:genui.ingredients.servings', { count: Number(p.servings) || 1 })}_\n\n` +
         list(p.items)
           .map(props)
           .map((x) => {
@@ -287,12 +293,12 @@ function render(node: unknown, level: number): string {
     case 'EventCard': {
       const s = p.status ? pick(p.status, EVENT_STATUSES, 'scheduled') : 'scheduled';
       return [
-        `**${str(p.title)}**${s !== 'scheduled' ? ` (${t(`session:genui.event.${s}`)})` : ''}`,
+        `**${str(p.title)}**${s !== 'scheduled' ? ` (${tr(`session:genui.event.${s}`)})` : ''}`,
         `- ${str(p.start)}${p.end ? ` → ${str(p.end)}` : ''}`,
         p.place ? `- ${str(p.place)}` : '',
         p.price ? `- ${str(p.price)}` : '',
-        p.ticketUrl ? `- [${t('session:genui.event.tickets')}](${str(p.ticketUrl)})` : '',
-        p.calendarUrl ? `- [${t('session:genui.event.calendar')}](${str(p.calendarUrl)})` : '',
+        p.ticketUrl ? `- [${tr('session:genui.event.tickets')}](${str(p.ticketUrl)})` : '',
+        p.calendarUrl ? `- [${tr('session:genui.event.calendar')}](${str(p.calendarUrl)})` : '',
       ]
         .filter(Boolean)
         .join('\n');
@@ -302,7 +308,7 @@ function render(node: unknown, level: number): string {
       const bars = list(p.bars).map(Number);
       const total = bars.reduce((a, b) => a + (b > 0 ? b : 0), 0);
       return [
-        `**${str(p.average)}/${max}**${p.count != null ? ` — ${t('session:genui.rating.count', { count: Number(p.count), formatted: str(p.count) })}` : ''}${p.label ? ` (${str(p.label)})` : ''}`,
+        `**${str(p.average)}/${max}**${p.count != null ? ` — ${tr('session:genui.rating.count', { count: Number(p.count), formatted: str(p.count) })}` : ''}${p.label ? ` (${str(p.label)})` : ''}`,
         total
           ? table(
               ['', '%'],
@@ -326,19 +332,19 @@ function render(node: unknown, level: number): string {
         heading(p.heading) +
         list(p.changes)
           .map(props)
-          .map((x) => `- **${t(`session:genui.change.${pick(x.type, CHANGE_TYPES, 'changed')}`)}**: ${str(x.text)}`)
+          .map((x) => `- **${tr(`session:genui.change.${pick(x.type, CHANGE_TYPES, 'changed')}`)}**: ${str(x.text)}`)
           .join('\n')
       );
     case 'ResearchBrief':
       return [
-        `**${t('session:genui.research.question')}**: ${str(p.question)}`,
-        p.method ? `**${t('session:genui.research.method')}**: ${str(p.method)}` : '',
-        p.sample ? `**${t('session:genui.research.sample')}**: ${str(p.sample)}` : '',
-        `**${t('session:genui.research.findings')}**\n${list(p.findings)
+        `**${tr('session:genui.research.question')}**: ${str(p.question)}`,
+        p.method ? `**${tr('session:genui.research.method')}**: ${str(p.method)}` : '',
+        p.sample ? `**${tr('session:genui.research.sample')}**: ${str(p.sample)}` : '',
+        `**${tr('session:genui.research.findings')}**\n${list(p.findings)
           .map((x, i) => `${i + 1}. ${str(x)}`)
           .join('\n')}`,
         list(p.limitations).length
-          ? `**${t('session:genui.research.limitations')}**\n${list(p.limitations)
+          ? `**${tr('session:genui.research.limitations')}**\n${list(p.limitations)
               .map((x) => `- ${str(x)}`)
               .join('\n')}`
           : '',
@@ -346,13 +352,13 @@ function render(node: unknown, level: number): string {
         .filter(Boolean)
         .join('\n\n');
     case 'Analogy':
-      return `> **${t('session:genui.analogy')} ${str(p.like)}**: ${str(p.because)}`;
+      return `> **${tr('session:genui.analogy')} ${str(p.like)}**: ${str(p.because)}`;
     case 'Misconceptions':
       return (
         heading(p.heading) +
         list(p.items)
           .map(props)
-          .map((x) => `- ~~${str(x.myth)}~~ — **${t('session:genui.fact')}** ${str(x.fact)}`)
+          .map((x) => `- ~~${str(x.myth)}~~ — **${tr('session:genui.fact')}** ${str(x.fact)}`)
           .join('\n')
       );
     case 'ArgumentMap': {
@@ -360,13 +366,13 @@ function render(node: unknown, level: number): string {
       const side = (stance: 'for' | 'against') => {
         const items = args.filter((a) => (str(a.stance) === 'against' ? 'against' : 'for') === stance);
         return items.length
-          ? `**${t(`session:genui.argument.${stance}`)}**\n${items
+          ? `**${tr(`session:genui.argument.${stance}`)}**\n${items
               .map((a) => `- ${str(a.point)}${a.evidence ? ` — ${str(a.evidence)}` : ''}`)
               .join('\n')}`
           : '';
       };
       return [
-        heading(p.heading) + `**${t('session:genui.argument.thesis')}**: ${str(p.thesis)}`,
+        heading(p.heading) + `**${tr('session:genui.argument.thesis')}**: ${str(p.thesis)}`,
         side('for'),
         side('against'),
         p.conclusion ? `_${str(p.conclusion)}_` : '',
@@ -377,11 +383,11 @@ function render(node: unknown, level: number): string {
     case 'CauseEffect':
       return [
         heading(p.heading) +
-          `**${t('session:genui.cause.causes')}**\n${list(p.causes)
+          `**${tr('session:genui.cause.causes')}**\n${list(p.causes)
             .map((x) => `- ${str(x)}`)
             .join('\n')}`,
         `→ **${str(p.event)}**`,
-        `**${t('session:genui.cause.effects')}**\n${list(p.effects)
+        `**${tr('session:genui.cause.effects')}**\n${list(p.effects)
           .map((x) => `- ${str(x)}`)
           .join('\n')}`,
       ].join('\n\n');
@@ -395,7 +401,7 @@ function render(node: unknown, level: number): string {
           [
             '',
             ...criteria.map((c) => `${str(c.name)}${Number(c.weight) > 1 ? ` (×${str(c.weight)})` : ''}`),
-            t('session:genui.decision.total'),
+            tr('session:genui.decision.total'),
           ],
           choices.map((c, i) => [
             str(c.name),
@@ -413,10 +419,10 @@ function render(node: unknown, level: number): string {
           .map(props)
           .map((x) => {
             const likely = x.likelihood
-              ? ` (${t('session:genui.scenario.likelihood')}: ${t(`session:genui.risk.${pick(x.likelihood, RISK_LEVELS, 'medium')}`)})`
+              ? ` (${tr('session:genui.scenario.likelihood')}: ${tr(`session:genui.risk.${pick(x.likelihood, RISK_LEVELS, 'medium')}`)})`
               : '';
-            const signal = x.signal ? ` (${t('session:genui.scenario.signal')}: ${str(x.signal)})` : '';
-            return `- **${t(`session:genui.scenario.${pick(x.kind, SCENARIO_KINDS, 'base')}`)}**${likely}: ${str(x.title)} — ${str(x.outcome)}${signal}`;
+            const signal = x.signal ? ` (${tr('session:genui.scenario.signal')}: ${str(x.signal)})` : '';
+            return `- **${tr(`session:genui.scenario.${pick(x.kind, SCENARIO_KINDS, 'base')}`)}**${likely}: ${str(x.title)} — ${str(x.outcome)}${signal}`;
           })
           .join('\n')
       );
@@ -436,18 +442,18 @@ function render(node: unknown, level: number): string {
           .map(props)
           .map(
             (x) =>
-              `- **${str(x.who)}** (${t(`session:genui.stance.${pick(x.stance, STANCES, 'neutral')}`)}): ${str(x.view)}${x.quote ? ` “${str(x.quote)}”` : ''}`,
+              `- **${str(x.who)}** (${tr(`session:genui.stance.${pick(x.stance, STANCES, 'neutral')}`)}): ${str(x.view)}${x.quote ? ` “${str(x.quote)}”` : ''}`,
           )
           .join('\n')
       );
     case 'SourceAgreement':
       return (
-        heading(p.heading || t('session:genui.agreement.heading')) +
+        heading(p.heading || tr('session:genui.agreement.heading')) +
         list(p.points)
           .map(props)
           .map((x) =>
             [
-              `- **${t(`session:genui.agreement.${pick(x.verdict, VERDICTS, 'only')}`)}**: ${str(x.point)}`,
+              `- **${tr(`session:genui.agreement.${pick(x.verdict, VERDICTS, 'only')}`)}**: ${str(x.point)}`,
               ...list(x.sides)
                 .map(props)
                 .map((s) => `  - [${str(s.source)}] ${str(s.says)}${s.quote ? ` “${str(s.quote)}”` : ''}`),
@@ -459,7 +465,7 @@ function render(node: unknown, level: number): string {
       return (
         heading(p.heading) +
         table(
-          ['', str(p.beforeLabel) || t('session:genui.before'), str(p.afterLabel) || t('session:genui.after')],
+          ['', str(p.beforeLabel) || tr('session:genui.before'), str(p.afterLabel) || tr('session:genui.after')],
           list(p.items)
             .map(props)
             .map((x) => [x.aspect, x.before, x.after]),
@@ -550,7 +556,7 @@ function render(node: unknown, level: number): string {
     case 'RadialChart':
     case 'SingleStackedBarChart':
       return table(
-        ['', t('session:export.value')],
+        ['', tr('session:export.value')],
         list(p.labels).map((l, i) => [l, list(p.values)[i]]),
       );
     case 'SectionBlock':
@@ -573,12 +579,25 @@ function render(node: unknown, level: number): string {
   }
 }
 
+/** Renders some top-level blocks of a summary, with block labels in `lng` (a UI language). */
+export function nodesToMarkdown(nodes: unknown[], lng?: string) {
+  const prev = tr;
+  if (lng) tr = i18n.getFixedT(lng) as typeof t;
+  try {
+    return render(nodes, 1)
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  } finally {
+    tr = prev;
+  }
+}
+
 export function programToMarkdown(program: string, source?: { title?: string; origin?: string }) {
   const body = render(parseProgram(program), 1)
     .replace(/\n{3,}/g, '\n\n')
     .trim();
   const from = source?.origin?.startsWith('http')
-    ? `\n\n---\n${t('session:export.source')}: [${source.title ?? source.origin}](${source.origin})`
+    ? `\n\n---\n${tr('session:export.source')}: [${source.title ?? source.origin}](${source.origin})`
     : '';
   return body + from + '\n';
 }
