@@ -89,6 +89,8 @@ export function ObsidianFields({
 }) {
   const { t } = useTranslation('settings');
   const [pickError, setPickError] = useState(false);
+  /** Turning auto-save on asked for the folder and Chrome was refused. */
+  const [accessDenied, setAccessDenied] = useState(false);
   /** The vault's folders, offered in the folder field; null until they can be read. */
   const [folders, setFolders] = useState<string[] | null>(null);
   const [needsAccess, setNeedsAccess] = useState(false);
@@ -202,13 +204,29 @@ export function ObsidianFields({
               <input
                 type="checkbox"
                 checked={value.autoSave}
-                onChange={(e) => onChange({ autoSave: e.target.checked })}
+                onChange={(e) => {
+                  const on = e.target.checked;
+                  // Turning it on is a click: Chrome can ask for the folder now, not after a summary.
+                  if (on && vault.handle) {
+                    void ensureWriteAccess(vault.handle).then(
+                      (ok) => !ok && setAccessDenied(true),
+                      () => {},
+                    );
+                  }
+                  setAccessDenied(false);
+                  onChange({ autoSave: on });
+                }}
               />
               <span className="deep-toggle__text">
                 <strong>{t('obsidian.autoSave')}</strong>
                 <span>{t('obsidian.autoSaveHint')}</span>
               </span>
             </label>
+          )}
+          {!compact && accessDenied && value.autoSave && (
+            <p className="hint hint--error" role="alert">
+              {t('obsidian.autoSaveDenied')}
+            </p>
           )}
         </div>
       )}

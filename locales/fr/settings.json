@@ -344,6 +344,7 @@
     "folderPickHint": "En tapant, choisissez un dossier de votre coffre dans la liste, ou tapez-en un nouveau : il est créé au premier enregistrement.",
     "showFolders": "Afficher les dossiers du coffre",
     "autoSave": "Enregistrer chaque résumé automatiquement",
-    "autoSaveHint": "Quand un résumé est prêt, sa note est écrite dans le coffre sans clic. L’affiner met à jour la même note, sauf si vous l’avez modifiée dans Obsidian."
+    "autoSaveHint": "Quand un résumé est prêt, sa note est écrite dans le coffre sans clic. L’affiner met à jour la même note, sauf si vous l’avez modifiée dans Obsidian.",
+    "autoSaveDenied": "La modification du dossier du coffre n’a pas été autorisée : les résumés ne s’enregistrent pas encore seuls. Chacun proposera « Autoriser et enregistrer »."
   }
 }

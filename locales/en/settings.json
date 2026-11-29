@@ -343,6 +343,7 @@
     "folderPickHint": "Pick a folder of your vault from the list as you type, or type a new one: it is created on the first save.",
     "showFolders": "Show the vault’s folders",
     "autoSave": "Save every summary automatically",
-    "autoSaveHint": "When a summary finishes, its note is written into the vault with no click. Refining it updates the same note, unless you edited that note in Obsidian."
+    "autoSaveHint": "When a summary finishes, its note is written into the vault with no click. Refining it updates the same note, unless you edited that note in Obsidian.",
+    "autoSaveDenied": "Editing the vault folder was not allowed, so summaries cannot be saved by themselves yet. Each one will offer “Allow and save”."
   }
 }

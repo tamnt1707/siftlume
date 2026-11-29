@@ -344,6 +344,7 @@
     "folderPickHint": "Al escribir, elige una carpeta de tu bóveda en la lista, o escribe una nueva: se crea al guardar la primera vez.",
     "showFolders": "Mostrar las carpetas de la bóveda",
     "autoSave": "Guardar cada resumen automáticamente",
-    "autoSaveHint": "Al terminar un resumen, su nota se escribe en la bóveda sin hacer clic. Refinarlo actualiza la misma nota, salvo que la hayas editado en Obsidian."
+    "autoSaveHint": "Al terminar un resumen, su nota se escribe en la bóveda sin hacer clic. Refinarlo actualiza la misma nota, salvo que la hayas editado en Obsidian.",
+    "autoSaveDenied": "No se permitió editar la carpeta de la bóveda, así que los resúmenes aún no se guardan solos. Cada uno ofrecerá “Permitir y guardar”."
   }
 }

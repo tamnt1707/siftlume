@@ -342,6 +342,7 @@
     "folderPickHint": "Gõ để chọn một thư mục có sẵn trong vault từ danh sách, hoặc gõ tên mới: thư mục sẽ được tạo ở lần lưu đầu tiên.",
     "showFolders": "Hiện các thư mục trong vault",
     "autoSave": "Tự động lưu mỗi bản tóm tắt",
-    "autoSaveHint": "Tóm tắt xong là note được ghi vào vault, không cần bấm gì. Refine hay đổi bản tóm tắt sẽ cập nhật đúng note đó, trừ khi bạn đã sửa note trong Obsidian."
+    "autoSaveHint": "Tóm tắt xong là note được ghi vào vault, không cần bấm gì. Refine hay đổi bản tóm tắt sẽ cập nhật đúng note đó, trừ khi bạn đã sửa note trong Obsidian.",
+    "autoSaveDenied": "Chưa được phép chỉnh sửa thư mục vault, nên bản tóm tắt chưa tự lưu được. Mỗi bài sẽ có nút “Cho phép và lưu”."
   }
 }

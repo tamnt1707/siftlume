@@ -343,6 +343,7 @@
     "folderPickHint": "Wähle beim Tippen einen Ordner deines Vaults aus der Liste oder tippe einen neuen: Er wird beim ersten Speichern angelegt.",
     "showFolders": "Ordner des Vaults anzeigen",
     "autoSave": "Jede Zusammenfassung automatisch speichern",
-    "autoSaveHint": "Ist eine Zusammenfassung fertig, wird ihre Notiz ohne Klick in den Vault geschrieben. Verfeinern aktualisiert dieselbe Notiz, außer du hast sie in Obsidian bearbeitet."
+    "autoSaveHint": "Ist eine Zusammenfassung fertig, wird ihre Notiz ohne Klick in den Vault geschrieben. Verfeinern aktualisiert dieselbe Notiz, außer du hast sie in Obsidian bearbeitet.",
+    "autoSaveDenied": "Das Bearbeiten des Vault-Ordners wurde nicht erlaubt, daher speichern sich Zusammenfassungen noch nicht von selbst. Jede bietet „Erlauben und speichern“ an."
   }
 }
