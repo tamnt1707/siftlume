@@ -137,3 +137,40 @@ export async function writeNote(root: FileSystemDirectoryHandle, path: string, m
   await out.close();
   return (folder ? `${folder}/${name}` : name).replace(/\.md$/, '');
 }
+
+/** Folders that are not where notes go: Obsidian's own, the trash, tooling. */
+const SKIP_FOLDER = /^(\.|node_modules$)/;
+
+/**
+ * The vault's folders as vault-relative paths ("3-Resources/Articles"), sorted, for choosing where
+ * notes go. Hidden folders (.obsidian, .trash, .git) are left out; the walk stops at `maxDepth`
+ * levels and `max` folders so a huge vault answers quickly.
+ */
+export async function listFolders(root: FileSystemDirectoryHandle, maxDepth = 4, max = 500): Promise<string[]> {
+  const out: string[] = [];
+  let level: [FileSystemDirectoryHandle, string][] = [[root, '']];
+  for (let depth = 0; depth < maxDepth && level.length && out.length < max; depth++) {
+    const next: [FileSystemDirectoryHandle, string][] = [];
+    for (const [dir, path] of level) {
+      for await (const entry of (dir as unknown as { values(): AsyncIterable<FileSystemHandle> }).values()) {
+        if (entry.kind !== 'directory' || SKIP_FOLDER.test(entry.name)) continue;
+        const child = path ? `${path}/${entry.name}` : entry.name;
+        out.push(child);
+        next.push([entry as FileSystemDirectoryHandle, child]);
+        if (out.length >= max) break;
+      }
+      if (out.length >= max) break;
+    }
+    level = next;
+  }
+  return out.sort((a, b) => a.localeCompare(b));
+}
+
+/** Whether the folder can be read now without asking (Chrome asks again after a restart). */
+export async function canRead(handle: FileSystemDirectoryHandle): Promise<boolean> {
+  try {
+    return (await handle.queryPermission({ mode: 'readwrite' })) === 'granted';
+  } catch {
+    return false;
+  }
+}

@@ -338,6 +338,8 @@
     "pickFailed": "Trình duyệt không cho dùng thư mục đó. Hãy chọn một thư mục nằm trong Documents hoặc thư mục dự án.",
     "openAfterSave": "Mở note trong Obsidian",
     "openAfterSaveHint": "Sau khi lưu, mở note mới trong Obsidian.",
-    "notVaultRoot": "“{{name}}” không có thư mục .obsidian nên có thể không phải chính vault: note vẫn được ghi vào, nhưng Obsidian không mở được từ đây. Hãy chọn thư mục gốc của vault."
+    "notVaultRoot": "“{{name}}” không có thư mục .obsidian nên có thể không phải chính vault: note vẫn được ghi vào, nhưng Obsidian không mở được từ đây. Hãy chọn thư mục gốc của vault.",
+    "folderPickHint": "Gõ để chọn một thư mục có sẵn trong vault từ danh sách, hoặc gõ tên mới: thư mục sẽ được tạo ở lần lưu đầu tiên.",
+    "showFolders": "Hiện các thư mục trong vault"
   }
 }

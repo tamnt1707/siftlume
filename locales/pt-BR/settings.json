@@ -340,6 +340,8 @@
     "pickFailed": "O navegador não permitiu essa pasta. Escolha uma pasta dentro de Documentos ou dos seus projetos.",
     "openAfterSave": "Abrir a nota no Obsidian",
     "openAfterSaveHint": "Depois de salvar, mostra a nova nota no Obsidian.",
-    "notVaultRoot": "“{{name}}” não tem a pasta .obsidian, então talvez não seja o cofre: as notas são gravadas, mas o Obsidian não consegue abri-las daqui. Escolha a pasta principal do cofre."
+    "notVaultRoot": "“{{name}}” não tem a pasta .obsidian, então talvez não seja o cofre: as notas são gravadas, mas o Obsidian não consegue abri-las daqui. Escolha a pasta principal do cofre.",
+    "folderPickHint": "Ao digitar, escolha uma pasta do seu cofre na lista ou digite uma nova: ela é criada no primeiro salvamento.",
+    "showFolders": "Mostrar as pastas do cofre"
   }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ensureWriteAccess, freeName, isVaultRoot, writeNote } from '@/lib/vault-folder';
+import { ensureWriteAccess, freeName, isVaultRoot, listFolders, writeNote } from '@/lib/vault-folder';
 import { effectiveMethod } from '@/lib/obsidian-settings';
 
 /** A directory handle kept in memory, with the File System Access errors the code relies on. */
@@ -8,6 +8,11 @@ class FakeDir {
   dirs = new Map<string, FakeDir>();
   /** Makes the next write fail, as a full disk or a revoked permission would. */
   failWrite = false;
+  kind = 'directory' as const;
+  async *values() {
+    for (const d of this.dirs.values()) yield d;
+    for (const name of this.files.keys()) yield { kind: 'file' as const, name };
+  }
   async removeEntry(name: string) {
     this.files.delete(name);
   }
@@ -110,5 +115,23 @@ describe('vault folder edge cases', () => {
     expect(effectiveMethod('folder', false)).toBe('uri');
     expect(effectiveMethod('folder', true)).toBe('folder');
     expect(effectiveMethod('download', false)).toBe('download');
+  });
+});
+
+describe('listing the vault folders', () => {
+  it('lists folders as vault paths, sorted, without hidden ones or files', async () => {
+    const vault = root();
+    await writeNote(vault, '3-Resources/Articles/a', 'x');
+    await writeNote(vault, '0-Inbox/b', 'x');
+    await vault.getDirectoryHandle('.obsidian', { create: true });
+    await vault.getDirectoryHandle('.trash', { create: true });
+    expect(await listFolders(vault)).toEqual(['0-Inbox', '3-Resources', '3-Resources/Articles']);
+  });
+
+  it('stops at the depth and count limits', async () => {
+    const vault = root();
+    await writeNote(vault, 'a/b/c/d/e/note', 'x');
+    expect(await listFolders(vault, 2)).toEqual(['a', 'a/b']);
+    expect(await listFolders(vault, 9, 3)).toEqual(['a', 'a/b', 'a/b/c']);
   });
 });

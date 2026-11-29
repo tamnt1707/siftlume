@@ -339,6 +339,8 @@
     "pickFailed": "Der Browser hat diesen Ordner nicht erlaubt. Wähle einen Ordner in deinen Dokumenten oder Projekten.",
     "openAfterSave": "Notiz in Obsidian öffnen",
     "openAfterSaveHint": "Zeigt die neue Notiz nach dem Speichern in Obsidian.",
-    "notVaultRoot": "„{{name}}“ hat keinen Ordner .obsidian und ist vielleicht nicht der Vault selbst: Notizen werden gespeichert, aber Obsidian kann sie von hier nicht öffnen. Wähle den obersten Ordner des Vaults."
+    "notVaultRoot": "„{{name}}“ hat keinen Ordner .obsidian und ist vielleicht nicht der Vault selbst: Notizen werden gespeichert, aber Obsidian kann sie von hier nicht öffnen. Wähle den obersten Ordner des Vaults.",
+    "folderPickHint": "Wähle beim Tippen einen Ordner deines Vaults aus der Liste oder tippe einen neuen: Er wird beim ersten Speichern angelegt.",
+    "showFolders": "Ordner des Vaults anzeigen"
   }
 }

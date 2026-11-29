@@ -340,6 +340,8 @@
     "pickFailed": "Le navigateur n’a pas autorisé ce dossier. Choisissez un dossier dans vos documents ou vos projets.",
     "openAfterSave": "Ouvrir la note dans Obsidian",
     "openAfterSaveHint": "Après l’enregistrement, affiche la nouvelle note dans Obsidian.",
-    "notVaultRoot": "« {{name}} » n’a pas de dossier .obsidian : ce n’est peut-être pas le coffre lui-même. Les notes y sont écrites, mais Obsidian ne peut pas les ouvrir d’ici. Choisissez le dossier principal du coffre."
+    "notVaultRoot": "« {{name}} » n’a pas de dossier .obsidian : ce n’est peut-être pas le coffre lui-même. Les notes y sont écrites, mais Obsidian ne peut pas les ouvrir d’ici. Choisissez le dossier principal du coffre.",
+    "folderPickHint": "En tapant, choisissez un dossier de votre coffre dans la liste, ou tapez-en un nouveau : il est créé au premier enregistrement.",
+    "showFolders": "Afficher les dossiers du coffre"
   }
 }

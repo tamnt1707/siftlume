@@ -338,6 +338,8 @@
     "pickFailed": "瀏覽器不允許使用該資料夾。請選擇「文件」或專案目錄中的資料夾。",
     "openAfterSave": "在 Obsidian 中開啟筆記",
     "openAfterSaveHint": "儲存後在 Obsidian 中顯示新筆記。",
-    "notVaultRoot": "「{{name}}」中沒有 .obsidian 資料夾，可能不是儲存庫本身：筆記仍會寫入，但無法從這裡在 Obsidian 中開啟。請選擇儲存庫的最上層資料夾。"
+    "notVaultRoot": "「{{name}}」中沒有 .obsidian 資料夾，可能不是儲存庫本身：筆記仍會寫入，但無法從這裡在 Obsidian 中開啟。請選擇儲存庫的最上層資料夾。",
+    "folderPickHint": "輸入時可從清單中選擇儲存庫裡的資料夾，也可以輸入新名稱：第一次儲存時會建立。",
+    "showFolders": "顯示儲存庫中的資料夾"
   }
 }

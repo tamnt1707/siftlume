@@ -2,7 +2,15 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UI_LANGUAGES } from '@/lib/i18n';
 import { cleanFolder, effectiveMethod, type ObsidianMethod, type ObsidianSettings } from '@/lib/obsidian-settings';
-import { canPickFolder, getVaultFolder, isVaultRoot, pickVaultFolder } from '@/lib/vault-folder';
+import {
+  canPickFolder,
+  canRead,
+  ensureWriteAccess,
+  getVaultFolder,
+  isVaultRoot,
+  listFolders,
+  pickVaultFolder,
+} from '@/lib/vault-folder';
 import { Select } from './Select';
 
 const METHODS: ObsidianMethod[] = ['folder', 'uri', 'download'];
@@ -74,11 +82,41 @@ export function ObsidianFields({
 }) {
   const { t } = useTranslation('settings');
   const [pickError, setPickError] = useState(false);
+  /** The vault's folders, offered in the folder field; null until they can be read. */
+  const [folders, setFolders] = useState<string[] | null>(null);
+  const [needsAccess, setNeedsAccess] = useState(false);
+  const handle = vault.handle;
+  useEffect(() => {
+    setFolders(null);
+    setNeedsAccess(false);
+    if (!handle || value.method !== 'folder') return;
+    let live = true;
+    void canRead(handle).then(async (ok) => {
+      if (!live) return;
+      if (!ok) return setNeedsAccess(true);
+      const list = await listFolders(handle).catch(() => null);
+      if (live) setFolders(list);
+    });
+    return () => {
+      live = false;
+    };
+  }, [handle, value.method]);
+
+  /** After a restart Chrome asks again before the folders can be read: only from a click. */
+  const showFolders = () => {
+    if (!handle) return;
+    void ensureWriteAccess(handle).then(async (ok) => {
+      if (!ok) return;
+      setNeedsAccess(false);
+      setFolders(await listFolders(handle).catch(() => null));
+    });
+  };
   // The setup in the result toolbar and Settings can be on screen at once.
   const uid = useId();
   const ids = {
     vault: `${uid}vault`,
     folder: `${uid}folder`,
+    folderList: `${uid}folderList`,
     name: `${uid}name`,
     lang: `${uid}lang`,
     tags: `${uid}tags`,
@@ -178,11 +216,26 @@ export function ObsidianFields({
             spellCheck={false}
             autoComplete="off"
             placeholder="Siftlume"
+            list={method === 'folder' && folders ? ids.folderList : undefined}
             value={value.folder}
             onChange={(e) => onChange({ folder: e.target.value })}
             onBlur={(e) => onChange({ folder: cleanFolder(e.target.value) })}
           />
-          <p className="hint">{t('obsidian.folderHint')}</p>
+          {method === 'folder' && folders && (
+            <datalist id={ids.folderList}>
+              {folders.map((f) => (
+                <option key={f} value={f} />
+              ))}
+            </datalist>
+          )}
+          <p className="hint">
+            {method === 'folder' && folders ? t('obsidian.folderPickHint') : t('obsidian.folderHint')}
+          </p>
+          {method === 'folder' && needsAccess && (
+            <button type="button" className="btn btn--sm" onClick={showFolders}>
+              {t('obsidian.showFolders')}
+            </button>
+          )}
         </div>
       )}
       {!compact && (

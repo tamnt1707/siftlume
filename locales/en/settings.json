@@ -339,6 +339,8 @@
     "pickFailed": "The browser did not allow that folder. Choose a folder inside your documents or projects instead.",
     "openAfterSave": "Open the note in Obsidian",
     "openAfterSaveHint": "After saving, show the new note in Obsidian.",
-    "notVaultRoot": "“{{name}}” has no .obsidian folder, so it may not be the vault itself: notes go in, but Obsidian cannot open them from here. Choose the vault’s top folder."
+    "notVaultRoot": "“{{name}}” has no .obsidian folder, so it may not be the vault itself: notes go in, but Obsidian cannot open them from here. Choose the vault’s top folder.",
+    "folderPickHint": "Pick a folder of your vault from the list as you type, or type a new one: it is created on the first save.",
+    "showFolders": "Show the vault’s folders"
   }
 }

@@ -340,6 +340,8 @@
     "pickFailed": "El navegador no permitió esa carpeta. Elige una carpeta dentro de tus documentos o proyectos.",
     "openAfterSave": "Abrir la nota en Obsidian",
     "openAfterSaveHint": "Después de guardar, muestra la nueva nota en Obsidian.",
-    "notVaultRoot": "“{{name}}” no tiene carpeta .obsidian, así que quizá no sea la bóveda: las notas se guardan, pero Obsidian no puede abrirlas desde aquí. Elige la carpeta principal de la bóveda."
+    "notVaultRoot": "“{{name}}” no tiene carpeta .obsidian, así que quizá no sea la bóveda: las notas se guardan, pero Obsidian no puede abrirlas desde aquí. Elige la carpeta principal de la bóveda.",
+    "folderPickHint": "Al escribir, elige una carpeta de tu bóveda en la lista, o escribe una nueva: se crea al guardar la primera vez.",
+    "showFolders": "Mostrar las carpetas de la bóveda"
   }
 }
