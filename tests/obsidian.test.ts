@@ -63,6 +63,9 @@ describe('values', () => {
     expect(cleanSourceUrl(source.origin)).toBe('https://www.example.com/ev-sales?id=7');
     expect(cleanSourceUrl('https://x.com/a?ref=hn&gclid=1&mc_eid=2&page=2#top')).toBe('https://x.com/a?page=2#top');
     expect(cleanSourceUrl('report.pdf')).toBe('report.pdf');
+    expect(cleanSourceUrl('https://synteq.com/blogs/x?via=dailydev')).toBe('https://synteq.com/blogs/x');
+    expect(cleanSourceUrl('https://youtu.be/abc?si=XyZ&t=42')).toBe('https://youtu.be/abc?t=42');
+    expect(cleanSourceUrl('https://x.com/a?source=docs&_hsenc=1&mkt_tok=2')).toBe('https://x.com/a?source=docs');
   });
 
   it('makes tags lowercase words joined by hyphens, in any script', () => {
@@ -258,5 +261,22 @@ describe('review fixes', () => {
       now: NOW,
     });
     expect(programToMarkdown(VISUAL_SUMMARY_EXAMPLE, source)).toContain('min read');
+  });
+});
+
+describe('model prose outside the summary', () => {
+  it('goes with the TL;DR, never after the last block', () => {
+    const n = buildNote({
+      program: VISUAL_SUMMARY_EXAMPLE,
+      prose: 'An overview the model wrote outside the program.',
+      source,
+      settings: DEFAULT_OBSIDIAN,
+      now: NOW,
+    });
+    const md = n.markdown;
+    const tldr = md.indexOf('## TL;DR');
+    const prose = md.indexOf('An overview the model wrote');
+    expect(prose).toBeGreaterThan(tldr);
+    expect(prose).toBeLessThan(md.indexOf('## Key points'));
   });
 });

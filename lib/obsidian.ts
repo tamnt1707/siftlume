@@ -12,8 +12,12 @@ import type { SessionSource } from './history';
 
 // ── Names and values ─────────────────────────────────────────────────────────────
 
-/** Query parameters that only track where a reader came from. */
-const TRACKING = /^(utm_.+|fbclid|gclid|dclid|gbraid|wbraid|msclkid|mc_eid|mc_cid|ref|ref_src|igshid)$/i;
+/**
+ * Query parameters that only say where a reader came from or which campaign sent them. Generic
+ * names a page may need (source, id, s) are left alone.
+ */
+const TRACKING =
+  /^(utm_.+|via|ref|ref_src|ref_url|referrer|fbclid|gclid|dclid|gbraid|wbraid|msclkid|yclid|twclid|ttclid|li_fat_id|igshid|si|mc_eid|mc_cid|_hsenc|_hsmi|mkt_tok|oly_enc_id|oly_anon_id|vero_id|__s)$/i;
 
 /** The source URL without tracking parameters; anything that is not http(s) is returned as is. */
 export function cleanSourceUrl(url: string): string {
@@ -170,10 +174,11 @@ export function buildNote({ program, prose, source, settings, outputLanguage, no
 
   const section = (heading: string, body: string) => (body.trim() ? `## ${heading}\n\n${body.trim()}` : '');
   const body = [
-    section(h('obsidian.headings.tldr'), tldr),
+    // The model's own text outside the summary (an overview or closing line) reads as part of
+    // the gist; at the end it ran on from whatever block came last.
+    section(h('obsidian.headings.tldr'), [tldr, prose?.trim() ?? ''].filter(Boolean).join('\n\n')),
     section(h('obsidian.headings.keyPoints'), points.join('\n')),
     rest,
-    prose?.trim() ?? '',
     section(h('obsidian.headings.quotes'), nodesToMarkdown(quotes, lng)),
     `## ${h('obsidian.headings.notes')}\n`,
   ].filter(Boolean);
