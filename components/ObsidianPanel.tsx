@@ -6,6 +6,7 @@ import {
   canPickFolder,
   canRead,
   ensureWriteAccess,
+  accessOf,
   getVaultFolder,
   isVaultRoot,
   listFolders,
@@ -39,15 +40,36 @@ function TagsInput({ id, tags, onChange }: { id: string; tags: string[]; onChang
 export function useVaultFolder() {
   const supported = canPickFolder();
   const [handle, setHandleState] = useState<FileSystemDirectoryHandle | null>(null);
-  const [isRoot, setIsRoot] = useState(true);
+  /** Whether Siftlume may write there now: Chrome takes it back once every Siftlume page is closed. */
+  const [access, setAccess] = useState<PermissionState | null>(null);
+  /** true, false, or null when it cannot be read yet. */
+  const [isRoot, setIsRoot] = useState<boolean | null>(null);
   // A load started before a pick must not put the old folder back when it resolves.
   const seq = useRef(0);
-  const setHandle = useCallback((h: FileSystemDirectoryHandle | null) => {
-    seq.current++;
-    setHandleState(h);
-    if (h) void isVaultRoot(h).then(setIsRoot);
-    else setIsRoot(true);
+
+  const inspect = useCallback(async (h: FileSystemDirectoryHandle | null, n: number) => {
+    if (!h) {
+      if (n === seq.current) {
+        setAccess(null);
+        setIsRoot(null);
+      }
+      return;
+    }
+    const a = await accessOf(h);
+    const root = a === 'granted' ? await isVaultRoot(h) : null;
+    if (n !== seq.current) return;
+    setAccess(a);
+    setIsRoot(root);
   }, []);
+
+  const setHandle = useCallback(
+    (h: FileSystemDirectoryHandle | null) => {
+      const n = ++seq.current;
+      setHandleState(h);
+      void inspect(h, n);
+    },
+    [inspect],
+  );
   const refresh = useCallback(() => {
     if (!supported) return;
     const n = ++seq.current;
@@ -55,12 +77,13 @@ export function useVaultFolder() {
       (h) => {
         if (n !== seq.current) return;
         setHandleState(h);
-        if (h) void isVaultRoot(h).then(setIsRoot);
+        void inspect(h, n);
       },
       () => n === seq.current && setHandleState(null),
     );
-  }, [supported]);
+  }, [supported, inspect]);
   useEffect(refresh, [refresh]);
+
   /** The stored folder, read now (refresh only updates the state later). */
   const reload = useCallback(async () => {
     if (!supported) return null;
@@ -68,7 +91,16 @@ export function useVaultFolder() {
     setHandle(h);
     return h;
   }, [supported, setHandle]);
-  return { supported, handle, isRoot, setHandle, refresh, reload };
+
+  /** Asks Chrome for the folder again. Call it straight from a click. */
+  const allow = useCallback(async () => {
+    if (!handle) return false;
+    const ok = await ensureWriteAccess(handle);
+    void inspect(handle, seq.current);
+    return ok;
+  }, [handle, inspect]);
+
+  return { supported, handle, access, isRoot, setHandle, refresh, reload, allow };
 }
 
 /**
@@ -89,8 +121,19 @@ export function ObsidianFields({
 }) {
   const { t } = useTranslation('settings');
   const [pickError, setPickError] = useState(false);
-  /** Turning auto-save on asked for the folder and Chrome was refused. */
+  /** Asking for the folder was refused, or failed (the error is shown, not swallowed). */
   const [accessDenied, setAccessDenied] = useState(false);
+  const allowFolder = () => {
+    setAccessDenied(false);
+    // Straight from the click: Chrome only asks with its user activation.
+    vault.allow().then(
+      (ok) => setAccessDenied(!ok),
+      (e) => {
+        console.error(e);
+        setAccessDenied(true);
+      },
+    );
+  };
   /** The vault's folders, offered in the folder field; null until they can be read. */
   const [folders, setFolders] = useState<string[] | null>(null);
   const [needsAccess, setNeedsAccess] = useState(false);
@@ -183,7 +226,15 @@ export function ObsidianFields({
           <p className={`hint ${pickError ? 'hint--error' : ''}`} role={pickError ? 'alert' : undefined}>
             {pickError ? t('obsidian.pickFailed') : t('obsidian.vaultFolderHint')}
           </p>
-          {vault.handle && !vault.isRoot && (
+          {vault.handle && vault.access && vault.access !== 'granted' && (
+            <div className="obsidian-access" role="status">
+              <p className="hint">{t('obsidian.accessNeeded')}</p>
+              <button type="button" className="btn btn--sm btn--primary" onClick={allowFolder}>
+                {t('obsidian.allowFolder')}
+              </button>
+            </div>
+          )}
+          {vault.handle && vault.isRoot === false && (
             <p className="hint hint--error" role="status">
               {t('obsidian.notVaultRoot', { name: vault.handle.name })}
             </p>
@@ -207,13 +258,7 @@ export function ObsidianFields({
                 onChange={(e) => {
                   const on = e.target.checked;
                   // Turning it on is a click: Chrome can ask for the folder now, not after a summary.
-                  if (on && vault.handle) {
-                    void ensureWriteAccess(vault.handle).then(
-                      (ok) => !ok && setAccessDenied(true),
-                      () => {},
-                    );
-                  }
-                  setAccessDenied(false);
+                  if (on && vault.handle && vault.access !== 'granted') allowFolder();
                   onChange({ autoSave: on });
                 }}
               />
@@ -223,9 +268,9 @@ export function ObsidianFields({
               </span>
             </label>
           )}
-          {!compact && accessDenied && value.autoSave && (
+          {accessDenied && (
             <p className="hint hint--error" role="alert">
-              {t('obsidian.autoSaveDenied')}
+              {t('obsidian.accessRefused')}
             </p>
           )}
         </div>

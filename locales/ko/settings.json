@@ -343,6 +343,8 @@
     "showFolders": "보관소 폴더 보기",
     "autoSave": "요약마다 자동 저장",
     "autoSaveHint": "요약이 끝나면 클릭 없이 노트가 보관소에 저장됩니다. 요약을 다듬으면 같은 노트를 업데이트하되, Obsidian에서 그 노트를 수정했다면 그대로 둡니다.",
-    "autoSaveDenied": "보관소 폴더 편집이 허용되지 않아 아직 자동으로 저장할 수 없습니다. 요약마다 “허용하고 저장”이 표시됩니다."
+    "accessNeeded": "지금 Chrome이 Siftlume에 이 폴더 편집을 허용하지 않았습니다. Siftlume 페이지를 모두 닫거나 재시작하면 다시 묻습니다. “Allow on every visit”이 보이면 선택하세요.",
+    "allowFolder": "허용",
+    "accessRefused": "폴더 편집이 허용되지 않았습니다. 허용될 때까지 요약마다 “허용하고 저장”이 표시됩니다."
   }
 }

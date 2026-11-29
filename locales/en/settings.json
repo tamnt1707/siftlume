@@ -344,6 +344,8 @@
     "showFolders": "Show the vault’s folders",
     "autoSave": "Save every summary automatically",
     "autoSaveHint": "When a summary finishes, its note is written into the vault with no click. Refining it updates the same note, unless you edited that note in Obsidian.",
-    "autoSaveDenied": "Editing the vault folder was not allowed, so summaries cannot be saved by themselves yet. Each one will offer “Allow and save”."
+    "accessNeeded": "Chrome has not allowed Siftlume to edit this folder right now: it asks again once every Siftlume page was closed, or after a restart. Choose “Allow on every visit” if it offers it.",
+    "allowFolder": "Allow",
+    "accessRefused": "Editing the folder was not allowed. Summaries will offer “Allow and save” until it is."
   }
 }

@@ -344,6 +344,8 @@
     "showFolders": "Ordner des Vaults anzeigen",
     "autoSave": "Jede Zusammenfassung automatisch speichern",
     "autoSaveHint": "Ist eine Zusammenfassung fertig, wird ihre Notiz ohne Klick in den Vault geschrieben. Verfeinern aktualisiert dieselbe Notiz, außer du hast sie in Obsidian bearbeitet.",
-    "autoSaveDenied": "Das Bearbeiten des Vault-Ordners wurde nicht erlaubt, daher speichern sich Zusammenfassungen noch nicht von selbst. Jede bietet „Erlauben und speichern“ an."
+    "accessNeeded": "Chrome erlaubt Siftlume gerade nicht, diesen Ordner zu bearbeiten: Er fragt erneut, wenn alle Siftlume-Seiten geschlossen wurden oder nach einem Neustart. Bietet er „Allow on every visit“ an, wähle das.",
+    "allowFolder": "Erlauben",
+    "accessRefused": "Das Bearbeiten des Ordners wurde nicht erlaubt. Bis dahin bieten Zusammenfassungen „Erlauben und speichern“ an."
   }
 }

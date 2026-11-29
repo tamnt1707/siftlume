@@ -2291,6 +2291,25 @@ button.ui-menu__item:focus-visible {
   color: var(--ink);
 }
 
+.obsidian-access {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--warn-bg);
+}
+
+.obsidian-access .hint {
+  margin: 0;
+}
+
+.obsidian-access .btn {
+  flex: none;
+}
+
 .obsidian-folder.muted {
   font-weight: 400;
 }

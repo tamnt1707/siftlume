@@ -345,6 +345,8 @@
     "showFolders": "Afficher les dossiers du coffre",
     "autoSave": "Enregistrer chaque résumé automatiquement",
     "autoSaveHint": "Quand un résumé est prêt, sa note est écrite dans le coffre sans clic. L’affiner met à jour la même note, sauf si vous l’avez modifiée dans Obsidian.",
-    "autoSaveDenied": "La modification du dossier du coffre n’a pas été autorisée : les résumés ne s’enregistrent pas encore seuls. Chacun proposera « Autoriser et enregistrer »."
+    "accessNeeded": "Chrome n’autorise pas Siftlume à modifier ce dossier pour l’instant : il redemande une fois toutes les pages Siftlume fermées, ou après un redémarrage. S’il propose « Allow on every visit », choisissez-le.",
+    "allowFolder": "Autoriser",
+    "accessRefused": "La modification du dossier n’a pas été autorisée. Les résumés proposeront « Autoriser et enregistrer » d’ici là."
   }
 }

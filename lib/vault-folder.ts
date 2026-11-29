@@ -58,14 +58,23 @@ export async function pickVaultFolder(): Promise<FileSystemDirectoryHandle | nul
   return handle;
 }
 
-/** Whether the folder is a vault's root (it holds Obsidian's .obsidian folder). */
-export async function isVaultRoot(handle: FileSystemDirectoryHandle): Promise<boolean> {
+/**
+ * Whether the folder is a vault's root (it holds Obsidian's .obsidian folder); null when it
+ * cannot be read now, as before Chrome gives the folder back after a restart.
+ */
+export async function isVaultRoot(handle: FileSystemDirectoryHandle): Promise<boolean | null> {
   try {
     await handle.getDirectoryHandle('.obsidian');
     return true;
-  } catch {
-    return false;
+  } catch (e) {
+    const err = (e as DOMException).name;
+    return err === 'NotFoundError' || err === 'TypeMismatchError' ? false : null;
   }
+}
+
+/** Write access to the folder right now, without asking. */
+export async function accessOf(handle: FileSystemDirectoryHandle): Promise<PermissionState> {
+  return handle.queryPermission({ mode: 'readwrite' }).catch(() => 'prompt' as const);
 }
 
 /**

@@ -345,6 +345,8 @@
     "showFolders": "Mostrar las carpetas de la bóveda",
     "autoSave": "Guardar cada resumen automáticamente",
     "autoSaveHint": "Al terminar un resumen, su nota se escribe en la bóveda sin hacer clic. Refinarlo actualiza la misma nota, salvo que la hayas editado en Obsidian.",
-    "autoSaveDenied": "No se permitió editar la carpeta de la bóveda, así que los resúmenes aún no se guardan solos. Cada uno ofrecerá “Permitir y guardar”."
+    "accessNeeded": "Ahora Chrome no permite a Siftlume editar esta carpeta: vuelve a preguntar cuando se cierran todas las páginas de Siftlume o tras reiniciar. Si ofrece “Allow on every visit”, elígelo.",
+    "allowFolder": "Permitir",
+    "accessRefused": "No se permitió editar la carpeta. Los resúmenes ofrecerán “Permitir y guardar” hasta que se permita."
   }
 }

@@ -343,6 +343,8 @@
     "showFolders": "显示仓库中的文件夹",
     "autoSave": "自动保存每份摘要",
     "autoSaveHint": "摘要完成后，笔记会自动写入仓库，无需点击。调整摘要会更新同一条笔记，除非你已在 Obsidian 中编辑过它。",
-    "autoSaveDenied": "未获准编辑仓库文件夹，因此摘要暂时无法自动保存。每份摘要都会提供“允许并保存”。"
+    "accessNeeded": "Chrome 目前未允许 Siftlume 编辑此文件夹：关闭所有 Siftlume 页面或重启后会再次询问。如果出现“Allow on every visit”，请选择它。",
+    "allowFolder": "允许",
+    "accessRefused": "未获准编辑该文件夹。在获准之前，每份摘要都会提供“允许并保存”。"
   }
 }

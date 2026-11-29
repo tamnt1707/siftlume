@@ -343,6 +343,8 @@
     "showFolders": "Hiện các thư mục trong vault",
     "autoSave": "Tự động lưu mỗi bản tóm tắt",
     "autoSaveHint": "Tóm tắt xong là note được ghi vào vault, không cần bấm gì. Refine hay đổi bản tóm tắt sẽ cập nhật đúng note đó, trừ khi bạn đã sửa note trong Obsidian.",
-    "autoSaveDenied": "Chưa được phép chỉnh sửa thư mục vault, nên bản tóm tắt chưa tự lưu được. Mỗi bài sẽ có nút “Cho phép và lưu”."
+    "accessNeeded": "Hiện Chrome chưa cho Siftlume chỉnh sửa thư mục này: Chrome hỏi lại sau khi mọi trang Siftlume đã đóng, hoặc sau khi khởi động lại. Nếu có lựa chọn “Allow on every visit” thì chọn nó.",
+    "allowFolder": "Cho phép",
+    "accessRefused": "Chưa được phép chỉnh sửa thư mục. Bản tóm tắt sẽ có nút “Cho phép và lưu” cho tới khi được phép."
   }
 }

@@ -345,6 +345,8 @@
     "showFolders": "Mostrar as pastas do cofre",
     "autoSave": "Salvar cada resumo automaticamente",
     "autoSaveHint": "Quando um resumo termina, a nota é gravada no cofre sem clique. Refinar atualiza a mesma nota, a menos que você a tenha editado no Obsidian.",
-    "autoSaveDenied": "Não foi permitido editar a pasta do cofre, então os resumos ainda não se salvam sozinhos. Cada um vai oferecer “Permitir e salvar”."
+    "accessNeeded": "No momento o Chrome não permite que o Siftlume edite esta pasta: ele pergunta de novo depois que todas as páginas do Siftlume são fechadas ou após reiniciar. Se aparecer “Allow on every visit”, escolha essa opção.",
+    "allowFolder": "Permitir",
+    "accessRefused": "Não foi permitido editar a pasta. Os resumos vão oferecer “Permitir e salvar” até que seja permitido."
   }
 }

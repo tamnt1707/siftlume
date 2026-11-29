@@ -47,6 +47,13 @@ describe('vault folder edge cases', () => {
     expect(await isVaultRoot(vault)).toBe(false);
     vault.dirs.set('.obsidian', new FakeDir('.obsidian'));
     expect(await isVaultRoot(vault)).toBe(true);
+    // Not readable yet (Chrome took the permission back): unknown, not "not a vault".
+    const locked = {
+      getDirectoryHandle: async () => {
+        throw new DOMException('no access', 'NotAllowedError');
+      },
+    } as unknown as FileSystemDirectoryHandle;
+    expect(await isVaultRoot(locked)).toBeNull();
   });
 
   it('asks for write access only when it is not granted yet', async () => {
