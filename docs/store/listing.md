@@ -162,6 +162,8 @@ Option C, model in the browser, no key and nothing to install (needs a computer 
 Then open any article (for example a Wikipedia page), click the Siftlume icon and "Summarize this page". Try the refine buttons (Shorter, Timeline…), ask a question in the box at the bottom, and the toolbar (Text, Copy, Image, Listen, Print). On a how-to page (for example a "How to…" article), the mode picker on the result toolbar shows "Auto · Guide": the steps come out in order with their commands. On a page with numbers, click "Show in page" under a key figure or in "Where these numbers come from" below a chart. To summarize a file, click "Upload a file" in the popup or drop a PDF/CSV on the start screen.
 
 Settings → Summary → "Show results in" switches between the side panel and a full-page tab.
+
+Save to Obsidian (new in 0.10.0, optional, Obsidian itself is not required): Settings → Obsidian → "Choose vault folder…" and pick any empty folder, then Save. On a summary, Download → "Obsidian (.md note)" writes a Markdown note into that folder. The folder picker and the permission prompt are the browser's own (File System Access API): no manifest permission is added and nothing is sent anywhere.
 ```
 
 If you provide a test API key, set a low spending limit on it and revoke it after review.
