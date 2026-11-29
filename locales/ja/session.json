@@ -329,6 +329,11 @@
       "diagram": "図",
       "data": "データ",
       "details": "詳細"
-    }
+    },
+    "autoNeedsAccess": "まだ Obsidian に保存していません。ブラウザーの再起動後は、ダウンロード → Obsidian から一度許可してください。",
+    "autoUpdated": "{{path}} を更新しました。",
+    "autoEdited": "{{path}} は Obsidian で編集されているため更新しませんでした。",
+    "autoFailed": "保管庫フォルダーに保存できませんでした。設定 → Obsidian を確認してください。",
+    "alreadySaved": "{{path}} に保存済みです。"
   }
 }

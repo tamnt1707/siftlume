@@ -1,4 +1,5 @@
 import { buildMessage, parseMessage } from '@openuidev/react-lang';
+import { savedNoteItem } from './obsidian-records';
 import { storage } from '#imports';
 import type { ExtractedSource } from './extractors';
 import type { SummaryLength } from './settings';
@@ -130,13 +131,17 @@ export async function saveSession(session: Session) {
   await sessionItem(session.id).setValue(session);
   const index = await historyIndex.getValue();
   const next = [entryOf(session), ...index.filter((e) => e.id !== session.id)];
-  for (const dropped of next.slice(MAX_SESSIONS)) await sessionItem(dropped.id).removeValue();
+  for (const dropped of next.slice(MAX_SESSIONS)) {
+    await sessionItem(dropped.id).removeValue();
+    await savedNoteItem(dropped.id).removeValue();
+  }
   await historyIndex.setValue(next.slice(0, MAX_SESSIONS));
 }
 
 export async function deleteSession(id: string) {
   await migrateHistory();
   await sessionItem(id).removeValue();
+  await savedNoteItem(id).removeValue();
   await historyIndex.setValue((await historyIndex.getValue()).filter((e) => e.id !== id));
 }
 

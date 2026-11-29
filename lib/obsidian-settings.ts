@@ -26,6 +26,8 @@ export interface ObsidianSettings {
   method: ObsidianMethod;
   /** "folder": open the note in Obsidian once written. */
   openAfterSave: boolean;
+  /** "folder": save every summary as it finishes, and update its note when it changes. */
+  autoSave: boolean;
   /** Set once the reader has seen the setup popover, so it is not shown again. */
   configured: boolean;
 }
@@ -38,6 +40,7 @@ export const DEFAULT_OBSIDIAN: ObsidianSettings = {
   tags: ['siftlume'],
   method: 'uri',
   openAfterSave: true,
+  autoSave: false,
   configured: false,
 };
 
@@ -55,6 +58,7 @@ export function normalizeObsidian(raw: Partial<ObsidianSettings> | null | undefi
     tags: Array.isArray(o.tags) ? [...new Set(o.tags.map(tagSlug).filter(Boolean))] : DEFAULT_OBSIDIAN.tags,
     method: o.method === 'download' || o.method === 'folder' ? o.method : 'uri',
     openAfterSave: o.openAfterSave !== false,
+    autoSave: o.autoSave === true,
     configured: Boolean(o.configured),
   };
 }

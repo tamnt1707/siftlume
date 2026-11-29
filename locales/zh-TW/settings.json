@@ -340,6 +340,8 @@
     "openAfterSaveHint": "儲存後在 Obsidian 中顯示新筆記。",
     "notVaultRoot": "「{{name}}」中沒有 .obsidian 資料夾，可能不是儲存庫本身：筆記仍會寫入，但無法從這裡在 Obsidian 中開啟。請選擇儲存庫的最上層資料夾。",
     "folderPickHint": "輸入時可從清單中選擇儲存庫裡的資料夾，也可以輸入新名稱：第一次儲存時會建立。",
-    "showFolders": "顯示儲存庫中的資料夾"
+    "showFolders": "顯示儲存庫中的資料夾",
+    "autoSave": "自動儲存每份摘要",
+    "autoSaveHint": "摘要完成後，筆記會自動寫入儲存庫，不必點擊。調整摘要會更新同一則筆記，除非你已在 Obsidian 中編輯過它。"
   }
 }

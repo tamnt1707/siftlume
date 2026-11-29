@@ -341,6 +341,11 @@
       "diagram": "Diagram",
       "data": "Data",
       "details": "Details"
-    }
+    },
+    "autoNeedsAccess": "Not saved to Obsidian yet: after a browser restart, allow it once from Download → Obsidian.",
+    "autoUpdated": "Updated {{path}}.",
+    "autoEdited": "Not updated: {{path}} was edited in Obsidian.",
+    "autoFailed": "Could not save to the vault folder. Check it in Settings → Obsidian.",
+    "alreadySaved": "Already saved as {{path}}."
   }
 }

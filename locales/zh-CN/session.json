@@ -329,6 +329,11 @@
       "diagram": "示意图",
       "data": "数据",
       "details": "详情"
-    }
+    },
+    "autoNeedsAccess": "尚未保存到 Obsidian：浏览器重启后，请在 下载 → Obsidian 中允许一次。",
+    "autoUpdated": "已更新 {{path}}。",
+    "autoEdited": "未更新：{{path}} 已在 Obsidian 中编辑过。",
+    "autoFailed": "无法保存到仓库文件夹。请在 设置 → Obsidian 中检查。",
+    "alreadySaved": "已保存为 {{path}}。"
   }
 }

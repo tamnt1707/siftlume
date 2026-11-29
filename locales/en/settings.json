@@ -341,6 +341,8 @@
     "openAfterSaveHint": "After saving, show the new note in Obsidian.",
     "notVaultRoot": "“{{name}}” has no .obsidian folder, so it may not be the vault itself: notes go in, but Obsidian cannot open them from here. Choose the vault’s top folder.",
     "folderPickHint": "Pick a folder of your vault from the list as you type, or type a new one: it is created on the first save.",
-    "showFolders": "Show the vault’s folders"
+    "showFolders": "Show the vault’s folders",
+    "autoSave": "Save every summary automatically",
+    "autoSaveHint": "When a summary finishes, its note is written into the vault with no click. Refining it updates the same note, unless you edited that note in Obsidian."
   }
 }

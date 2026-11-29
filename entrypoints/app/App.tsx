@@ -7,6 +7,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { browser } from '#imports';
 import { HistoryView } from '@/components/HistoryView';
 import { ModelSwitcher } from '@/components/ModelSwitcher';
+import { useObsidianAutoSave } from '@/components/useObsidianAutoSave';
 import { SessionView } from '@/components/SessionView';
 import { SettingsForm, type SettingsGuard } from '@/components/SettingsForm';
 import { SourcePicker, type PageTarget } from '@/components/SourcePicker';
@@ -72,6 +73,9 @@ export default function App({ surface = 'page' }: { surface?: 'page' | 'panel' }
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 2500);
   }, []);
+
+  // Here rather than in SessionView: a run that ends while History or Settings is open is saved.
+  useObsidianAutoSave(ctrl, settings, notify);
 
   const problem = loaded ? configProblem(settings) : null;
   const problemRef = useRef(problem);

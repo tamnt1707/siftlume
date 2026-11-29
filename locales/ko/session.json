@@ -329,6 +329,11 @@
       "diagram": "다이어그램",
       "data": "데이터",
       "details": "세부 내용"
-    }
+    },
+    "autoNeedsAccess": "아직 Obsidian에 저장되지 않았습니다. 브라우저를 다시 시작한 뒤에는 다운로드 → Obsidian에서 한 번 허용하세요.",
+    "autoUpdated": "{{path}}을(를) 업데이트했습니다.",
+    "autoEdited": "업데이트하지 않음: {{path}}은(는) Obsidian에서 수정되었습니다.",
+    "autoFailed": "보관소 폴더에 저장할 수 없습니다. 설정 → Obsidian을 확인하세요.",
+    "alreadySaved": "이미 {{path}}에 저장되어 있습니다."
   }
 }

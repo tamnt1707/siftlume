@@ -61,7 +61,14 @@ export function useVaultFolder() {
     );
   }, [supported]);
   useEffect(refresh, [refresh]);
-  return { supported, handle, isRoot, setHandle, refresh };
+  /** The stored folder, read now (refresh only updates the state later). */
+  const reload = useCallback(async () => {
+    if (!supported) return null;
+    const h = await getVaultFolder().catch(() => null);
+    setHandle(h);
+    return h;
+  }, [supported, setHandle]);
+  return { supported, handle, isRoot, setHandle, refresh, reload };
 }
 
 /**
@@ -190,6 +197,19 @@ export function ObsidianFields({
               <span>{t('obsidian.openAfterSaveHint')}</span>
             </span>
           </label>
+          {!compact && (
+            <label className={`deep-toggle ${value.autoSave ? 'is-on' : ''}`}>
+              <input
+                type="checkbox"
+                checked={value.autoSave}
+                onChange={(e) => onChange({ autoSave: e.target.checked })}
+              />
+              <span className="deep-toggle__text">
+                <strong>{t('obsidian.autoSave')}</strong>
+                <span>{t('obsidian.autoSaveHint')}</span>
+              </span>
+            </label>
+          )}
         </div>
       )}
       {method === 'uri' && (

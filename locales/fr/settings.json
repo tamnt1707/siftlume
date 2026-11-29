@@ -342,6 +342,8 @@
     "openAfterSaveHint": "Après l’enregistrement, affiche la nouvelle note dans Obsidian.",
     "notVaultRoot": "« {{name}} » n’a pas de dossier .obsidian : ce n’est peut-être pas le coffre lui-même. Les notes y sont écrites, mais Obsidian ne peut pas les ouvrir d’ici. Choisissez le dossier principal du coffre.",
     "folderPickHint": "En tapant, choisissez un dossier de votre coffre dans la liste, ou tapez-en un nouveau : il est créé au premier enregistrement.",
-    "showFolders": "Afficher les dossiers du coffre"
+    "showFolders": "Afficher les dossiers du coffre",
+    "autoSave": "Enregistrer chaque résumé automatiquement",
+    "autoSaveHint": "Quand un résumé est prêt, sa note est écrite dans le coffre sans clic. L’affiner met à jour la même note, sauf si vous l’avez modifiée dans Obsidian."
   }
 }

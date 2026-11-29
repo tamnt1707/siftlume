@@ -340,6 +340,8 @@
     "openAfterSaveHint": "保存后在 Obsidian 中显示新笔记。",
     "notVaultRoot": "“{{name}}”中没有 .obsidian 文件夹，可能不是仓库本身：笔记仍会写入，但无法从这里在 Obsidian 中打开。请选择仓库的顶层文件夹。",
     "folderPickHint": "输入时可从列表中选择仓库里的文件夹，也可以输入新名称：首次保存时会创建。",
-    "showFolders": "显示仓库中的文件夹"
+    "showFolders": "显示仓库中的文件夹",
+    "autoSave": "自动保存每份摘要",
+    "autoSaveHint": "摘要完成后，笔记会自动写入仓库，无需点击。调整摘要会更新同一条笔记，除非你已在 Obsidian 中编辑过它。"
   }
 }

@@ -19,7 +19,8 @@ import { summaryHtml } from '@/lib/export-html';
 import i18n from '@/lib/i18n';
 import { rememberLastUsed, saveObsidian, type Settings, type SummaryLength } from '@/lib/settings';
 import { buildNote, noteUri, openNoteUri } from '@/lib/obsidian';
-import { ensureWriteAccess, isVaultRoot, writeNote } from '@/lib/vault-folder';
+import { ensureWriteAccess, isVaultRoot } from '@/lib/vault-folder';
+import { saveToVault } from '@/lib/obsidian-save';
 import { effectiveMethod, normalizeObsidian, type ObsidianSettings } from '@/lib/obsidian-settings';
 import { ObsidianFields, useVaultFolder } from './ObsidianPanel';
 import { Icon } from './Icon';
@@ -168,10 +169,19 @@ export function ResultToolbar({
           download();
           return notify(t('obsidian.folderDenied'));
         }
-        const path = await writeNote(handle, obsidianNote.path, obsidianNote.markdown);
+        // The session's own note is updated (or kept when nothing changed); one edited in
+        // Obsidian since is left alone and this click writes a new one.
+        const { path, status } = await saveToVault(handle, session.id, obsidianNote, 'new');
         // Obsidian knows the vault by its root folder's name: a subfolder would not open.
         if (o.openAfterSave && (await isVaultRoot(handle))) openLink(openNoteUri(handle.name, path));
-        return notify(t('obsidian.savedToFolder', { path: `${handle.name}/${path}.md` }));
+        const where = `${handle.name}/${path}.md`;
+        return notify(
+          status === 'updated'
+            ? t('obsidian.autoUpdated', { path: where })
+            : status === 'unchanged'
+              ? t('obsidian.alreadySaved', { path: where })
+              : t('obsidian.savedToFolder', { path: where }),
+        );
       } catch (e) {
         console.error(e);
         const gone = ['NotFoundError', 'InvalidStateError'].includes((e as DOMException).name);

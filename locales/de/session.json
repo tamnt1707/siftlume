@@ -341,6 +341,11 @@
       "diagram": "Diagramm",
       "data": "Daten",
       "details": "Details"
-    }
+    },
+    "autoNeedsAccess": "Noch nicht in Obsidian gespeichert: Erlaube es nach einem Browser-Neustart einmal über Download → Obsidian.",
+    "autoUpdated": "{{path}} aktualisiert.",
+    "autoEdited": "Nicht aktualisiert: {{path}} wurde in Obsidian bearbeitet.",
+    "autoFailed": "Speichern im Vault-Ordner fehlgeschlagen. Prüfe ihn unter Einstellungen → Obsidian.",
+    "alreadySaved": "Bereits gespeichert als {{path}}."
   }
 }

@@ -340,6 +340,8 @@
     "openAfterSaveHint": "Sau khi lưu, mở note mới trong Obsidian.",
     "notVaultRoot": "“{{name}}” không có thư mục .obsidian nên có thể không phải chính vault: note vẫn được ghi vào, nhưng Obsidian không mở được từ đây. Hãy chọn thư mục gốc của vault.",
     "folderPickHint": "Gõ để chọn một thư mục có sẵn trong vault từ danh sách, hoặc gõ tên mới: thư mục sẽ được tạo ở lần lưu đầu tiên.",
-    "showFolders": "Hiện các thư mục trong vault"
+    "showFolders": "Hiện các thư mục trong vault",
+    "autoSave": "Tự động lưu mỗi bản tóm tắt",
+    "autoSaveHint": "Tóm tắt xong là note được ghi vào vault, không cần bấm gì. Refine hay đổi bản tóm tắt sẽ cập nhật đúng note đó, trừ khi bạn đã sửa note trong Obsidian."
   }
 }

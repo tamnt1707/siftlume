@@ -353,6 +353,11 @@
       "diagram": "Schéma",
       "data": "Données",
       "details": "Détails"
-    }
+    },
+    "autoNeedsAccess": "Pas encore enregistrée dans Obsidian : après un redémarrage du navigateur, autorisez-le une fois via Télécharger → Obsidian.",
+    "autoUpdated": "{{path}} mise à jour.",
+    "autoEdited": "Non mise à jour : {{path}} a été modifiée dans Obsidian.",
+    "autoFailed": "Impossible d’enregistrer dans le dossier du coffre. Vérifiez-le dans Réglages → Obsidian.",
+    "alreadySaved": "Déjà enregistrée sous {{path}}."
   }
 }

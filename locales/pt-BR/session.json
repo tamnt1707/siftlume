@@ -353,6 +353,11 @@
       "diagram": "Diagrama",
       "data": "Dados",
       "details": "Detalhes"
-    }
+    },
+    "autoNeedsAccess": "Ainda não salvo no Obsidian: depois de reiniciar o navegador, permita uma vez em Baixar → Obsidian.",
+    "autoUpdated": "{{path}} atualizada.",
+    "autoEdited": "Não atualizada: {{path}} foi editada no Obsidian.",
+    "autoFailed": "Não foi possível salvar na pasta do cofre. Verifique em Configurações → Obsidian.",
+    "alreadySaved": "Já salva como {{path}}."
   }
 }

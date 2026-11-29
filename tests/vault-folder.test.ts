@@ -1,55 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ensureWriteAccess, freeName, isVaultRoot, listFolders, writeNote } from '@/lib/vault-folder';
 import { effectiveMethod } from '@/lib/obsidian-settings';
-
-/** A directory handle kept in memory, with the File System Access errors the code relies on. */
-class FakeDir {
-  files = new Map<string, string>();
-  dirs = new Map<string, FakeDir>();
-  /** Makes the next write fail, as a full disk or a revoked permission would. */
-  failWrite = false;
-  kind = 'directory' as const;
-  async *values() {
-    for (const d of this.dirs.values()) yield d;
-    for (const name of this.files.keys()) yield { kind: 'file' as const, name };
-  }
-  async removeEntry(name: string) {
-    this.files.delete(name);
-  }
-  constructor(public name: string) {}
-  async getDirectoryHandle(name: string, opts?: { create?: boolean }) {
-    if (this.files.has(name)) throw new DOMException('file', 'TypeMismatchError');
-    let d = this.dirs.get(name);
-    if (!d) {
-      if (!opts?.create) throw new DOMException('missing', 'NotFoundError');
-      d = new FakeDir(name);
-      this.dirs.set(name, d);
-    }
-    return d;
-  }
-  async getFileHandle(name: string, opts?: { create?: boolean }) {
-    if (this.dirs.has(name)) throw new DOMException('dir', 'TypeMismatchError');
-    if (!this.files.has(name)) {
-      if (!opts?.create) throw new DOMException('missing', 'NotFoundError');
-      this.files.set(name, '');
-    }
-    return {
-      createWritable: async () => {
-        let text = '';
-        return {
-          write: async (s: string) => {
-            if (this.failWrite) throw new DOMException('disk full', 'QuotaExceededError');
-            text += s;
-          },
-          close: async () => void this.files.set(name, text),
-          abort: async () => {},
-        };
-      },
-    };
-  }
-}
-
-const root = () => new FakeDir('vault') as unknown as FileSystemDirectoryHandle & FakeDir;
+import { FakeDir, root } from './fake-dir';
 
 describe('writing a note into the vault folder', () => {
   it('creates missing folders and writes the .md file', async () => {

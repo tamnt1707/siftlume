@@ -353,6 +353,11 @@
       "diagram": "Diagrama",
       "data": "Datos",
       "details": "Detalles"
-    }
+    },
+    "autoNeedsAccess": "Aún no se guardó en Obsidian: tras reiniciar el navegador, permítelo una vez desde Descargar → Obsidian.",
+    "autoUpdated": "{{path}} actualizada.",
+    "autoEdited": "No se actualizó: {{path}} se editó en Obsidian.",
+    "autoFailed": "No se pudo guardar en la carpeta de la bóveda. Revísala en Ajustes → Obsidian.",
+    "alreadySaved": "Ya está guardada como {{path}}."
   }
 }

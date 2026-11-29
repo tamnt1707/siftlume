@@ -342,6 +342,8 @@
     "openAfterSaveHint": "Depois de salvar, mostra a nova nota no Obsidian.",
     "notVaultRoot": "“{{name}}” não tem a pasta .obsidian, então talvez não seja o cofre: as notas são gravadas, mas o Obsidian não consegue abri-las daqui. Escolha a pasta principal do cofre.",
     "folderPickHint": "Ao digitar, escolha uma pasta do seu cofre na lista ou digite uma nova: ela é criada no primeiro salvamento.",
-    "showFolders": "Mostrar as pastas do cofre"
+    "showFolders": "Mostrar as pastas do cofre",
+    "autoSave": "Salvar cada resumo automaticamente",
+    "autoSaveHint": "Quando um resumo termina, a nota é gravada no cofre sem clique. Refinar atualiza a mesma nota, a menos que você a tenha editado no Obsidian."
   }
 }

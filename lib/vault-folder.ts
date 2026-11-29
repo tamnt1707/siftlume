@@ -174,3 +174,30 @@ export async function canRead(handle: FileSystemDirectoryHandle): Promise<boolea
     return false;
   }
 }
+
+/** The note file at a vault-relative path without ".md", or null when it is not there. */
+export async function fileAt(root: FileSystemDirectoryHandle, path: string): Promise<FileSystemFileHandle | null> {
+  const parts = `${path}.md`.split('/');
+  const name = parts.pop()!;
+  try {
+    let dir = root;
+    for (const part of parts) dir = await dir.getDirectoryHandle(part);
+    return await dir.getFileHandle(name);
+  } catch (e) {
+    const err = (e as DOMException).name;
+    if (err === 'NotFoundError' || err === 'TypeMismatchError') return null;
+    throw e;
+  }
+}
+
+/** Replaces a note's whole text (createWritable starts empty unless asked to keep the data). */
+export async function overwrite(file: FileSystemFileHandle, markdown: string) {
+  const out = await file.createWritable();
+  try {
+    await out.write(markdown);
+  } catch (e) {
+    await out.abort().catch(() => {});
+    throw e;
+  }
+  await out.close();
+}
