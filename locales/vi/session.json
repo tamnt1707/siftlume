@@ -314,6 +314,11 @@
     "downloaded": "Đã tải note về. Hãy chuyển nó vào vault của bạn.",
     "menuDownload": "Tải về một note .md để chuyển vào vault",
     "buildFailed": "Không tạo được note từ bản tóm tắt này.",
-    "clipboardFailed": "Note quá dài để gửi qua link và không dùng được clipboard, nên note đã được tải về thay thế."
+    "clipboardFailed": "Note quá dài để gửi qua link và không dùng được clipboard, nên note đã được tải về thay thế.",
+    "savedToFolder": "Đã lưu vào {{path}}.",
+    "folderDenied": "Không được phép chỉnh sửa thư mục vault, nên note đã được tải về thay thế.",
+    "folderFailed": "Không ghi được vào thư mục vault, nên note đã được tải về thay thế. Hãy chọn lại thư mục ở Cài đặt → Obsidian.",
+    "menuPickFolder": "Chọn thư mục vault để bắt đầu",
+    "folderGone": "Thư mục vault đã bị chuyển hoặc xoá, nên note đã được tải về. Hãy chọn lại thư mục."
   }
 }

@@ -315,19 +315,30 @@
     "tagsHint": "Separated by commas. Every note also gets the tag article.",
     "method": "Save as",
     "methods": {
+      "folder": "Write into the vault folder",
       "uri": "Open in Obsidian",
       "download": "Download .md"
     },
     "methodHints": {
+      "folder": "Writes the note file straight into your vault folder on this computer. Obsidian picks it up by itself.",
       "uri": "Opens Obsidian and creates the note there. The browser asks once whether to open Obsidian.",
       "download": "Downloads the note to your Downloads folder; move it into your vault yourself. Works without Obsidian on this computer."
     },
     "howHeading": "How it works",
     "how": [
-      "Nothing is sent anywhere: the note goes from this browser to the Obsidian app on this computer, through an obsidian:// link.",
-      "An existing note is never overwritten.",
-      "A long note is passed through the clipboard, so after saving it the clipboard holds the note.",
+      "Nothing is sent anywhere: the note is written into your vault folder, or handed to the Obsidian app on this computer through an obsidian:// link.",
+      "An existing note is never overwritten: a new one gets a number (Note 1.md).",
+      "With an obsidian:// link, a long note is passed through the clipboard, so after saving it the clipboard holds the note.",
       "The note ends with an empty “My notes” section for your own thoughts."
-    ]
+    ],
+    "vaultFolder": "Vault folder",
+    "noVaultFolder": "No folder chosen",
+    "pickVaultFolder": "Choose vault folder…",
+    "changeVaultFolder": "Change…",
+    "vaultFolderHint": "Choose the folder that holds your vault (the one with the .obsidian folder inside). The browser asks to allow editing it; after a restart it may ask again when you save. The folder is remembered as soon as you choose it.",
+    "pickFailed": "The browser did not allow that folder. Choose a folder inside your documents or projects instead.",
+    "openAfterSave": "Open the note in Obsidian",
+    "openAfterSaveHint": "After saving, show the new note in Obsidian.",
+    "notVaultRoot": "“{{name}}” has no .obsidian folder, so it may not be the vault itself: notes go in, but Obsidian cannot open them from here. Choose the vault’s top folder."
   }
 }

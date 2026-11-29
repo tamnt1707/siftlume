@@ -5,7 +5,12 @@ import { matchLanguage, type UiLanguage } from './i18n';
  * renders the note, so lib/settings.ts (also loaded by the background) stays light.
  */
 
-export type ObsidianMethod = 'uri' | 'download';
+/**
+ * - "folder":   written straight into the vault folder the reader picked (lib/vault-folder.ts)
+ * - "uri":      handed to the Obsidian app with an obsidian://new link
+ * - "download": a .md file in the Downloads folder
+ */
+export type ObsidianMethod = 'folder' | 'uri' | 'download';
 
 export interface ObsidianSettings {
   /** Vault name or ID. Empty: Obsidian picks the vault it has open. */
@@ -19,6 +24,8 @@ export interface ObsidianSettings {
   /** Tags added after "article". */
   tags: string[];
   method: ObsidianMethod;
+  /** "folder": open the note in Obsidian once written. */
+  openAfterSave: boolean;
   /** Set once the reader has seen the setup popover, so it is not shown again. */
   configured: boolean;
 }
@@ -30,8 +37,13 @@ export const DEFAULT_OBSIDIAN: ObsidianSettings = {
   headingLanguage: 'auto',
   tags: ['siftlume'],
   method: 'uri',
+  openAfterSave: true,
   configured: false,
 };
+
+/** The method actually used: a browser without the folder picker (Safari, Firefox) sends a link. */
+export const effectiveMethod = (method: ObsidianMethod, canPickFolder: boolean): ObsidianMethod =>
+  method === 'folder' && !canPickFolder ? 'uri' : method;
 
 export function normalizeObsidian(raw: Partial<ObsidianSettings> | null | undefined): ObsidianSettings {
   const o = { ...DEFAULT_OBSIDIAN, ...raw };
@@ -41,7 +53,8 @@ export function normalizeObsidian(raw: Partial<ObsidianSettings> | null | undefi
     fileName: String(o.fileName ?? '').trim() || DEFAULT_OBSIDIAN.fileName,
     headingLanguage: o.headingLanguage === 'auto' ? 'auto' : (matchLanguage(o.headingLanguage) ?? 'auto'),
     tags: Array.isArray(o.tags) ? [...new Set(o.tags.map(tagSlug).filter(Boolean))] : DEFAULT_OBSIDIAN.tags,
-    method: o.method === 'download' ? 'download' : 'uri',
+    method: o.method === 'download' || o.method === 'folder' ? o.method : 'uri',
+    openAfterSave: o.openAfterSave !== false,
     configured: Boolean(o.configured),
   };
 }

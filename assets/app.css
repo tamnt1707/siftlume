@@ -340,6 +340,15 @@ kbd {
   white-space: nowrap;
 }
 
+/* Several long choices (Obsidian's "Save as"): they wrap onto a second line in a narrow menu. */
+.segmented--wrap {
+  flex-wrap: wrap;
+}
+
+.segmented--wrap button {
+  flex: 1 1 auto;
+}
+
 .segmented button.active {
   background: var(--surface);
   color: var(--ink);
@@ -2261,6 +2270,26 @@ button.ui-menu__item:focus-visible {
 
 .obsidian-setup .row {
   justify-content: flex-end;
+}
+
+/* The picked vault folder's name, next to the Choose/Change button. */
+.obsidian-folder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.obsidian-folder.muted {
+  font-weight: 400;
+}
+
+.obsidian-setup .row .obsidian-folder + .btn,
+.settings-tabs__panel .obsidian-folder + .btn {
+  flex: none;
 }
 
 /* Radix marks the keyboard/hover item with data-highlighted, cmdk with data-selected. */

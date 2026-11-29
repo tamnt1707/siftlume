@@ -316,19 +316,30 @@
     "tagsHint": "Séparés par des virgules. Chaque note reçoit aussi le tag article.",
     "method": "Enregistrer via",
     "methods": {
+      "folder": "Écrire dans le dossier du coffre",
       "uri": "Ouvrir dans Obsidian",
       "download": "Télécharger le .md"
     },
     "methodHints": {
+      "folder": "Écrit le fichier de la note directement dans le dossier de votre coffre sur cet ordinateur. Obsidian la voit tout seul.",
       "uri": "Ouvre Obsidian et y crée la note. Le navigateur demande une fois s’il peut ouvrir Obsidian.",
       "download": "Télécharge la note dans votre dossier Téléchargements ; déplacez-la vous-même dans le coffre. Fonctionne sans Obsidian sur cet ordinateur."
     },
     "howHeading": "Comment ça marche",
     "how": [
-      "Rien n’est envoyé nulle part : la note passe de ce navigateur à l’app Obsidian de cet ordinateur par un lien obsidian://.",
-      "Une note existante n’est jamais écrasée.",
-      "Une note longue passe par le presse-papiers : après l’enregistrement, il contient la note.",
+      "Rien n’est envoyé nulle part : la note est écrite dans le dossier de votre coffre, ou passée à l’app Obsidian de cet ordinateur par un lien obsidian://.",
+      "Une note existante n’est jamais écrasée : la nouvelle reçoit un numéro (Note 1.md).",
+      "Avec un lien obsidian://, une note longue passe par le presse-papiers : après l’enregistrement, il contient la note.",
       "La note se termine par une section « Mes notes » vide pour vos propres réflexions."
-    ]
+    ],
+    "vaultFolder": "Dossier du coffre",
+    "noVaultFolder": "Aucun dossier choisi",
+    "pickVaultFolder": "Choisir le dossier du coffre…",
+    "changeVaultFolder": "Changer…",
+    "vaultFolderHint": "Choisissez le dossier qui contient votre coffre (celui qui contient le dossier .obsidian). Le navigateur demande l’autorisation de le modifier ; après un redémarrage, il peut la redemander à l’enregistrement. Le dossier est retenu dès que vous le choisissez.",
+    "pickFailed": "Le navigateur n’a pas autorisé ce dossier. Choisissez un dossier dans vos documents ou vos projets.",
+    "openAfterSave": "Ouvrir la note dans Obsidian",
+    "openAfterSaveHint": "Après l’enregistrement, affiche la nouvelle note dans Obsidian.",
+    "notVaultRoot": "« {{name}} » n’a pas de dossier .obsidian : ce n’est peut-être pas le coffre lui-même. Les notes y sont écrites, mais Obsidian ne peut pas les ouvrir d’ici. Choisissez le dossier principal du coffre."
   }
 }

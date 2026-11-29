@@ -207,6 +207,11 @@ export function obsidianUri(vault: string, path: string, content: string | { cli
   return `obsidian://new?${params.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`;
 }
 
+/** obsidian://open for a note already in the vault (written by lib/vault-folder.ts). */
+export function openNoteUri(vault: string, path: string): string {
+  return `obsidian://open?vault=${encodeURIComponent(vault)}&file=${encodeURIComponent(path)}`;
+}
+
 /** The link to open, and whether the note has to be on the clipboard first. */
 export function noteUri(settings: ObsidianSettings, note: Note): { uri: string; viaClipboard: boolean } {
   const vault = settings.vault.trim();

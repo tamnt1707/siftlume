@@ -314,6 +314,11 @@
     "downloaded": "已下载为笔记，请把它移到你的仓库中。",
     "menuDownload": "下载 .md 笔记，再移到你的仓库",
     "buildFailed": "无法根据这份摘要生成笔记。",
-    "clipboardFailed": "笔记太长，无法通过链接发送，剪贴板也不可用，因此已改为下载。"
+    "clipboardFailed": "笔记太长，无法通过链接发送，剪贴板也不可用，因此已改为下载。",
+    "savedToFolder": "已保存到 {{path}}。",
+    "folderDenied": "未获准编辑仓库文件夹，因此已改为下载笔记。",
+    "folderFailed": "无法写入仓库文件夹，因此已改为下载笔记。请在 设置 → Obsidian 中重新选择文件夹。",
+    "menuPickFolder": "先选择仓库文件夹",
+    "folderGone": "仓库文件夹已被移动或删除，因此已下载笔记。请重新选择文件夹。"
   }
 }

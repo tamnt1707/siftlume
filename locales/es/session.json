@@ -338,6 +338,11 @@
     "downloaded": "Descargada como nota. Muévela a tu bóveda.",
     "menuDownload": "Descarga una nota .md para moverla a tu bóveda",
     "buildFailed": "No se pudo crear una nota con este resumen.",
-    "clipboardFailed": "La nota era demasiado larga para un enlace y el portapapeles no estaba disponible, así que se descargó."
+    "clipboardFailed": "La nota era demasiado larga para un enlace y el portapapeles no estaba disponible, así que se descargó.",
+    "savedToFolder": "Guardada en {{path}}.",
+    "folderDenied": "No se permitió editar la carpeta de la bóveda, así que la nota se descargó.",
+    "folderFailed": "No se pudo escribir en la carpeta de la bóveda, así que la nota se descargó. Vuelve a elegir la carpeta en Ajustes → Obsidian.",
+    "menuPickFolder": "Elige la carpeta de tu bóveda para empezar",
+    "folderGone": "La carpeta de la bóveda se movió o se eliminó, así que la nota se descargó. Vuelve a elegir la carpeta."
   }
 }

@@ -316,19 +316,30 @@
     "tagsHint": "Separadas por comas. Cada nota lleva también la etiqueta article.",
     "method": "Guardar como",
     "methods": {
+      "folder": "Escribir en la carpeta de la bóveda",
       "uri": "Abrir en Obsidian",
       "download": "Descargar .md"
     },
     "methodHints": {
+      "folder": "Escribe el archivo de la nota directamente en la carpeta de tu bóveda en este equipo. Obsidian la detecta solo.",
       "uri": "Abre Obsidian y crea la nota allí. El navegador pregunta una vez si quieres abrir Obsidian.",
       "download": "Descarga la nota en tu carpeta de descargas; muévela tú a la bóveda. Funciona sin Obsidian en este equipo."
     },
     "howHeading": "Cómo funciona",
     "how": [
-      "No se envía nada a ningún sitio: la nota pasa de este navegador a la app de Obsidian de este equipo con un enlace obsidian://.",
-      "Nunca se sobrescribe una nota existente.",
-      "Una nota larga pasa por el portapapeles, así que después de guardarla el portapapeles contiene la nota.",
+      "No se envía nada a ningún sitio: la nota se escribe en la carpeta de tu bóveda o pasa a la app de Obsidian de este equipo con un enlace obsidian://.",
+      "Nunca se sobrescribe una nota existente: la nueva lleva un número (Note 1.md).",
+      "Con un enlace obsidian://, una nota larga pasa por el portapapeles, así que después de guardarla el portapapeles contiene la nota.",
       "La nota termina con una sección vacía «Mis notas» para tus propias ideas."
-    ]
+    ],
+    "vaultFolder": "Carpeta de la bóveda",
+    "noVaultFolder": "Ninguna carpeta elegida",
+    "pickVaultFolder": "Elegir carpeta de la bóveda…",
+    "changeVaultFolder": "Cambiar…",
+    "vaultFolderHint": "Elige la carpeta que contiene tu bóveda (la que tiene la carpeta .obsidian dentro). El navegador pide permiso para editarla; tras reiniciar, puede volver a pedirlo al guardar. La carpeta se recuerda en cuanto la eliges.",
+    "pickFailed": "El navegador no permitió esa carpeta. Elige una carpeta dentro de tus documentos o proyectos.",
+    "openAfterSave": "Abrir la nota en Obsidian",
+    "openAfterSaveHint": "Después de guardar, muestra la nueva nota en Obsidian.",
+    "notVaultRoot": "“{{name}}” no tiene carpeta .obsidian, así que quizá no sea la bóveda: las notas se guardan, pero Obsidian no puede abrirlas desde aquí. Elige la carpeta principal de la bóveda."
   }
 }

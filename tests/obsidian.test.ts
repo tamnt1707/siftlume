@@ -85,6 +85,11 @@ describe('values', () => {
     expect(o.folder).toBe('a/b');
     expect(o.tags).toEqual(['read-later']);
     expect(o.method).toBe('uri');
+    expect(normalizeObsidian({ method: 'folder', openAfterSave: false })).toMatchObject({
+      method: 'folder',
+      openAfterSave: false,
+    });
+    expect(normalizeObsidian({}).openAfterSave).toBe(true);
   });
 
   it('picks the heading language', () => {

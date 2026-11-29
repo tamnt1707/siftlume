@@ -315,19 +315,30 @@
     "tagsHint": "Durch Kommas getrennt. Jede Notiz bekommt außerdem den Tag article.",
     "method": "Speichern als",
     "methods": {
+      "folder": "In den Vault-Ordner schreiben",
       "uri": "In Obsidian öffnen",
       "download": ".md herunterladen"
     },
     "methodHints": {
+      "folder": "Schreibt die Notiz-Datei direkt in deinen Vault-Ordner auf diesem Computer. Obsidian erkennt sie von selbst.",
       "uri": "Öffnet Obsidian und legt die Notiz dort an. Der Browser fragt einmal, ob er Obsidian öffnen darf.",
       "download": "Lädt die Notiz in deinen Download-Ordner; verschiebe sie selbst in deinen Vault. Klappt auch ohne Obsidian auf diesem Computer."
     },
     "howHeading": "So funktioniert es",
     "how": [
-      "Nichts wird irgendwohin gesendet: Die Notiz geht über einen obsidian://-Link von diesem Browser an die Obsidian-App auf diesem Computer.",
-      "Eine vorhandene Notiz wird nie überschrieben.",
-      "Eine lange Notiz geht über die Zwischenablage, nach dem Speichern enthält sie also die Notiz.",
+      "Nichts wird irgendwohin gesendet: Die Notiz wird in deinen Vault-Ordner geschrieben oder über einen obsidian://-Link an die Obsidian-App auf diesem Computer übergeben.",
+      "Eine vorhandene Notiz wird nie überschrieben: Die neue bekommt eine Nummer (Note 1.md).",
+      "Mit einem obsidian://-Link geht eine lange Notiz über die Zwischenablage, nach dem Speichern enthält sie also die Notiz.",
       "Die Notiz endet mit einem leeren Abschnitt „Meine Notizen“ für deine eigenen Gedanken."
-    ]
+    ],
+    "vaultFolder": "Vault-Ordner",
+    "noVaultFolder": "Kein Ordner gewählt",
+    "pickVaultFolder": "Vault-Ordner wählen…",
+    "changeVaultFolder": "Ändern…",
+    "vaultFolderHint": "Wähle den Ordner deines Vaults (den mit dem Ordner .obsidian darin). Der Browser fragt, ob er ihn bearbeiten darf; nach einem Neustart fragt er beim Speichern eventuell erneut. Der Ordner wird gespeichert, sobald du ihn wählst.",
+    "pickFailed": "Der Browser hat diesen Ordner nicht erlaubt. Wähle einen Ordner in deinen Dokumenten oder Projekten.",
+    "openAfterSave": "Notiz in Obsidian öffnen",
+    "openAfterSaveHint": "Zeigt die neue Notiz nach dem Speichern in Obsidian.",
+    "notVaultRoot": "„{{name}}“ hat keinen Ordner .obsidian und ist vielleicht nicht der Vault selbst: Notizen werden gespeichert, aber Obsidian kann sie von hier nicht öffnen. Wähle den obersten Ordner des Vaults."
   }
 }

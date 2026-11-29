@@ -314,19 +314,30 @@
     "tagsHint": "Cách nhau bằng dấu phẩy. Note nào cũng có thêm tag article.",
     "method": "Lưu bằng",
     "methods": {
+      "folder": "Ghi vào thư mục vault",
       "uri": "Mở trong Obsidian",
       "download": "Tải file .md"
     },
     "methodHints": {
+      "folder": "Ghi thẳng file note vào thư mục vault trên máy này. Obsidian tự nhận note mới.",
       "uri": "Mở Obsidian và tạo note trong đó. Trình duyệt sẽ hỏi một lần có mở Obsidian không.",
       "download": "Tải note về thư mục Downloads; bạn tự chuyển nó vào vault. Dùng được cả khi máy này không cài Obsidian."
     },
     "howHeading": "Cách hoạt động",
     "how": [
-      "Không gửi đi đâu cả: note đi từ trình duyệt này sang ứng dụng Obsidian trên máy này, qua một link obsidian://.",
-      "Không bao giờ ghi đè một note đã có.",
-      "Note dài được chuyển qua clipboard, nên sau khi lưu, clipboard sẽ chứa note đó.",
+      "Không gửi đi đâu cả: note được ghi vào thư mục vault của bạn, hoặc chuyển sang ứng dụng Obsidian trên máy này qua một link obsidian://.",
+      "Không bao giờ ghi đè một note đã có: note mới được thêm số (Note 1.md).",
+      "Khi dùng link obsidian://, note dài được chuyển qua clipboard, nên sau khi lưu, clipboard sẽ chứa note đó.",
       "Cuối note có mục “Ghi chú của mình” để trống cho suy nghĩ của bạn."
-    ]
+    ],
+    "vaultFolder": "Thư mục vault",
+    "noVaultFolder": "Chưa chọn thư mục",
+    "pickVaultFolder": "Chọn thư mục vault…",
+    "changeVaultFolder": "Đổi…",
+    "vaultFolderHint": "Chọn thư mục chứa vault của bạn (thư mục có thư mục .obsidian bên trong). Trình duyệt sẽ hỏi cho phép chỉnh sửa thư mục này; sau khi khởi động lại, có thể hỏi lại khi bạn lưu. Thư mục được ghi nhớ ngay khi bạn chọn.",
+    "pickFailed": "Trình duyệt không cho dùng thư mục đó. Hãy chọn một thư mục nằm trong Documents hoặc thư mục dự án.",
+    "openAfterSave": "Mở note trong Obsidian",
+    "openAfterSaveHint": "Sau khi lưu, mở note mới trong Obsidian.",
+    "notVaultRoot": "“{{name}}” không có thư mục .obsidian nên có thể không phải chính vault: note vẫn được ghi vào, nhưng Obsidian không mở được từ đây. Hãy chọn thư mục gốc của vault."
   }
 }

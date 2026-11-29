@@ -1,10 +1,11 @@
-import { useId, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UI_LANGUAGES } from '@/lib/i18n';
-import { cleanFolder, type ObsidianMethod, type ObsidianSettings } from '@/lib/obsidian-settings';
+import { cleanFolder, effectiveMethod, type ObsidianMethod, type ObsidianSettings } from '@/lib/obsidian-settings';
+import { canPickFolder, getVaultFolder, isVaultRoot, pickVaultFolder } from '@/lib/vault-folder';
 import { Select } from './Select';
 
-const METHODS: ObsidianMethod[] = ['uri', 'download'];
+const METHODS: ObsidianMethod[] = ['folder', 'uri', 'download'];
 
 /** "siftlume, reading" ⇄ ["siftlume", "reading"]: the field keeps what is typed until it loses focus. */
 function TagsInput({ id, tags, onChange }: { id: string; tags: string[]; onChange: (tags: string[]) => void }) {
@@ -26,20 +27,53 @@ function TagsInput({ id, tags, onChange }: { id: string; tags: string[]; onChang
   );
 }
 
+/** The vault folder picked for "folder" saving, shared by Settings and the result toolbar. */
+export function useVaultFolder() {
+  const supported = canPickFolder();
+  const [handle, setHandleState] = useState<FileSystemDirectoryHandle | null>(null);
+  const [isRoot, setIsRoot] = useState(true);
+  // A load started before a pick must not put the old folder back when it resolves.
+  const seq = useRef(0);
+  const setHandle = useCallback((h: FileSystemDirectoryHandle | null) => {
+    seq.current++;
+    setHandleState(h);
+    if (h) void isVaultRoot(h).then(setIsRoot);
+    else setIsRoot(true);
+  }, []);
+  const refresh = useCallback(() => {
+    if (!supported) return;
+    const n = ++seq.current;
+    void getVaultFolder().then(
+      (h) => {
+        if (n !== seq.current) return;
+        setHandleState(h);
+        if (h) void isVaultRoot(h).then(setIsRoot);
+      },
+      () => n === seq.current && setHandleState(null),
+    );
+  }, [supported]);
+  useEffect(refresh, [refresh]);
+  return { supported, handle, isRoot, setHandle, refresh };
+}
+
 /**
- * Where a note goes: vault and folder, plus (in Settings) file name, heading language, tags and
- * how it is saved. `compact` is the first-run setup in the result toolbar: vault and folder only.
+ * Where a note goes and how: written into the picked vault folder, sent with an obsidian:// link,
+ * or downloaded; then the folder inside the vault and (in Settings) file name, heading language
+ * and tags. `compact` is the first-run setup in the result toolbar.
  */
 export function ObsidianFields({
   value,
   onChange,
   compact = false,
+  vault,
 }: {
   value: ObsidianSettings;
   onChange: (patch: Partial<ObsidianSettings>) => void;
   compact?: boolean;
+  vault: ReturnType<typeof useVaultFolder>;
 }) {
   const { t } = useTranslation('settings');
+  const [pickError, setPickError] = useState(false);
   // The setup in the result toolbar and Settings can be on screen at once.
   const uid = useId();
   const ids = {
@@ -49,35 +83,108 @@ export function ObsidianFields({
     lang: `${uid}lang`,
     tags: `${uid}tags`,
   };
+  const methods = METHODS.filter((m) => m !== 'folder' || vault.supported);
+  // A browser without the folder picker (Safari, Firefox) sends a link instead.
+  const method = effectiveMethod(value.method, vault.supported);
+
+  const pick = () => {
+    setPickError(false);
+    // Straight from the click: the picker needs its user activation.
+    pickVaultFolder().then(
+      (h) => {
+        if (!h) return;
+        vault.setHandle(h);
+        // The link method keeps its own vault name (or ID): the folder's name is read from it.
+        onChange({ method: 'folder' });
+      },
+      (e) => {
+        console.error(e);
+        setPickError(true);
+      },
+    );
+  };
+
   return (
     <>
       <div className="field">
-        <label htmlFor={ids.vault}>{t('obsidian.vault')}</label>
-        <input
-          id={ids.vault}
-          className="input"
-          spellCheck={false}
-          autoComplete="off"
-          placeholder={t('obsidian.vaultPlaceholder')}
-          value={value.vault}
-          onChange={(e) => onChange({ vault: e.target.value })}
-        />
-        <p className="hint">{t('obsidian.vaultHint')}</p>
+        <label>{t('obsidian.method')}</label>
+        <div className="segmented segmented--wrap">
+          {methods.map((m) => (
+            <button
+              key={m}
+              type="button"
+              className={method === m ? 'active' : ''}
+              onClick={() => onChange({ method: m })}
+            >
+              {t(`obsidian.methods.${m}`)}
+            </button>
+          ))}
+        </div>
+        <p className="hint">{t(`obsidian.methodHints.${method}`)}</p>
       </div>
-      <div className="field">
-        <label htmlFor={ids.folder}>{t('obsidian.folder')}</label>
-        <input
-          id={ids.folder}
-          className="input"
-          spellCheck={false}
-          autoComplete="off"
-          placeholder="Siftlume"
-          value={value.folder}
-          onChange={(e) => onChange({ folder: e.target.value })}
-          onBlur={(e) => onChange({ folder: cleanFolder(e.target.value) })}
-        />
-        <p className="hint">{t('obsidian.folderHint')}</p>
-      </div>
+      {method === 'folder' && (
+        <div className="field">
+          <label>{t('obsidian.vaultFolder')}</label>
+          <div className="row">
+            <span className={`obsidian-folder ${vault.handle ? '' : 'muted'}`}>
+              {vault.handle ? vault.handle.name : t('obsidian.noVaultFolder')}
+            </span>
+            <button type="button" className="btn" onClick={pick}>
+              {vault.handle ? t('obsidian.changeVaultFolder') : t('obsidian.pickVaultFolder')}
+            </button>
+          </div>
+          <p className={`hint ${pickError ? 'hint--error' : ''}`} role={pickError ? 'alert' : undefined}>
+            {pickError ? t('obsidian.pickFailed') : t('obsidian.vaultFolderHint')}
+          </p>
+          {vault.handle && !vault.isRoot && (
+            <p className="hint hint--error" role="status">
+              {t('obsidian.notVaultRoot', { name: vault.handle.name })}
+            </p>
+          )}
+          <label className={`deep-toggle ${value.openAfterSave ? 'is-on' : ''}`}>
+            <input
+              type="checkbox"
+              checked={value.openAfterSave}
+              onChange={(e) => onChange({ openAfterSave: e.target.checked })}
+            />
+            <span className="deep-toggle__text">
+              <strong>{t('obsidian.openAfterSave')}</strong>
+              <span>{t('obsidian.openAfterSaveHint')}</span>
+            </span>
+          </label>
+        </div>
+      )}
+      {method === 'uri' && (
+        <div className="field">
+          <label htmlFor={ids.vault}>{t('obsidian.vault')}</label>
+          <input
+            id={ids.vault}
+            className="input"
+            spellCheck={false}
+            autoComplete="off"
+            placeholder={t('obsidian.vaultPlaceholder')}
+            value={value.vault}
+            onChange={(e) => onChange({ vault: e.target.value })}
+          />
+          <p className="hint">{t('obsidian.vaultHint')}</p>
+        </div>
+      )}
+      {method !== 'download' && (
+        <div className="field">
+          <label htmlFor={ids.folder}>{t('obsidian.folder')}</label>
+          <input
+            id={ids.folder}
+            className="input"
+            spellCheck={false}
+            autoComplete="off"
+            placeholder="Siftlume"
+            value={value.folder}
+            onChange={(e) => onChange({ folder: e.target.value })}
+            onBlur={(e) => onChange({ folder: cleanFolder(e.target.value) })}
+          />
+          <p className="hint">{t('obsidian.folderHint')}</p>
+        </div>
+      )}
       {!compact && (
         <>
           <div className="field">
@@ -113,22 +220,6 @@ export function ObsidianFields({
           </div>
         </>
       )}
-      <div className="field">
-        <label>{t('obsidian.method')}</label>
-        <div className="segmented">
-          {METHODS.map((m) => (
-            <button
-              key={m}
-              type="button"
-              className={value.method === m ? 'active' : ''}
-              onClick={() => onChange({ method: m })}
-            >
-              {t(`obsidian.methods.${m}`)}
-            </button>
-          ))}
-        </div>
-        <p className="hint">{t(`obsidian.methodHints.${value.method}`)}</p>
-      </div>
     </>
   );
 }
@@ -143,12 +234,13 @@ export function ObsidianPanel({
 }) {
   const { t } = useTranslation('settings');
   const how = t('obsidian.how', { returnObjects: true }) as string[];
+  const vault = useVaultFolder();
   return (
     <>
       <section className="panel">
         <h2>{t('obsidian.heading')}</h2>
         <p className="hint">{t('obsidian.intro')}</p>
-        <ObsidianFields value={value} onChange={(patch) => onChange({ ...patch, configured: true })} />
+        <ObsidianFields value={value} vault={vault} onChange={(patch) => onChange({ ...patch, configured: true })} />
       </section>
       <section className="panel">
         <h2>{t('obsidian.howHeading')}</h2>

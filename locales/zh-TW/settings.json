@@ -314,19 +314,30 @@
     "tagsHint": "以逗號分隔。每則筆記也會加上 article 標籤。",
     "method": "儲存方式",
     "methods": {
+      "folder": "寫入儲存庫資料夾",
       "uri": "在 Obsidian 中開啟",
       "download": "下載 .md"
     },
     "methodHints": {
+      "folder": "把筆記檔案直接寫入這台電腦上的儲存庫資料夾，Obsidian 會自動讀到。",
       "uri": "開啟 Obsidian 並在其中建立筆記。瀏覽器會詢問一次是否開啟 Obsidian。",
       "download": "把筆記下載到「下載」資料夾，需要你自己移到儲存庫。這台電腦沒有安裝 Obsidian 也能用。"
     },
     "howHeading": "運作方式",
     "how": [
-      "不會傳送到任何地方：筆記透過 obsidian:// 連結，從這個瀏覽器交給這台電腦上的 Obsidian 應用程式。",
-      "絕不會覆寫已有的筆記。",
-      "較長的筆記會經由剪貼簿傳遞，所以儲存後剪貼簿裡是這則筆記。",
+      "不會傳送到任何地方：筆記寫入你的儲存庫資料夾，或透過 obsidian:// 連結交給這台電腦上的 Obsidian 應用程式。",
+      "絕不會覆寫已有的筆記：新筆記會加上編號（Note 1.md）。",
+      "使用 obsidian:// 連結時，較長的筆記會經由剪貼簿傳遞，所以儲存後剪貼簿裡是這則筆記。",
       "筆記結尾有一個空白的「我的筆記」區段，留給你自己的想法。"
-    ]
+    ],
+    "vaultFolder": "儲存庫資料夾",
+    "noVaultFolder": "尚未選擇資料夾",
+    "pickVaultFolder": "選擇儲存庫資料夾…",
+    "changeVaultFolder": "變更…",
+    "vaultFolderHint": "選擇存放儲存庫的資料夾（裡面有 .obsidian 資料夾）。瀏覽器會要求編輯權限；重新啟動後儲存時可能會再次詢問。資料夾在選擇後立即被記住。",
+    "pickFailed": "瀏覽器不允許使用該資料夾。請選擇「文件」或專案目錄中的資料夾。",
+    "openAfterSave": "在 Obsidian 中開啟筆記",
+    "openAfterSaveHint": "儲存後在 Obsidian 中顯示新筆記。",
+    "notVaultRoot": "「{{name}}」中沒有 .obsidian 資料夾，可能不是儲存庫本身：筆記仍會寫入，但無法從這裡在 Obsidian 中開啟。請選擇儲存庫的最上層資料夾。"
   }
 }

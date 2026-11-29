@@ -338,6 +338,11 @@
     "downloaded": "Téléchargée en note. Déplacez-la dans votre coffre.",
     "menuDownload": "Télécharge une note .md à déplacer dans votre coffre",
     "buildFailed": "Impossible de créer une note à partir de ce résumé.",
-    "clipboardFailed": "La note était trop longue pour un lien et le presse-papiers n’était pas disponible : elle a été téléchargée."
+    "clipboardFailed": "La note était trop longue pour un lien et le presse-papiers n’était pas disponible : elle a été téléchargée.",
+    "savedToFolder": "Enregistrée dans {{path}}.",
+    "folderDenied": "La modification du dossier du coffre n’a pas été autorisée : la note a été téléchargée.",
+    "folderFailed": "Impossible d’écrire dans le dossier du coffre : la note a été téléchargée. Choisissez à nouveau le dossier dans Réglages → Obsidian.",
+    "menuPickFolder": "Choisissez le dossier de votre coffre pour commencer",
+    "folderGone": "Le dossier du coffre a été déplacé ou supprimé : la note a été téléchargée. Choisissez à nouveau le dossier."
   }
 }

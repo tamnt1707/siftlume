@@ -326,6 +326,11 @@
     "downloaded": "Downloaded as a note. Move it into your vault.",
     "menuDownload": "Downloads a .md note to move into your vault",
     "buildFailed": "Could not make a note from this summary.",
-    "clipboardFailed": "The note was too long for a link and the clipboard was not available, so it was downloaded instead."
+    "clipboardFailed": "The note was too long for a link and the clipboard was not available, so it was downloaded instead.",
+    "savedToFolder": "Saved to {{path}}.",
+    "folderDenied": "Editing the vault folder was not allowed, so the note was downloaded instead.",
+    "folderFailed": "Could not write into the vault folder, so the note was downloaded instead. Choose the folder again in Settings → Obsidian.",
+    "menuPickFolder": "Choose your vault folder to start",
+    "folderGone": "The vault folder was moved or removed, so the note was downloaded. Choose the folder again."
   }
 }
