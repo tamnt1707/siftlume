@@ -27,6 +27,9 @@ export interface ExtractedSource {
   digest?: string;
   /** Web pages: schema.org items found in the page (lib/structured.ts), placed before its text. */
   structured?: StructuredType[];
+  /** Web pages: the author and publication date the page states (Readability: meta tags, JSON-LD). */
+  author?: string;
+  published?: string;
 }
 
 /** Max CSV rows kept for tools (and stored in history). */
@@ -38,7 +41,10 @@ turndown.use(gfm);
 turndown.remove(['script', 'style', 'noscript', 'iframe', 'form', 'nav', 'footer']);
 
 /** Tab HTML → Markdown of the main content. Runs in the side panel with DOMParser. */
-export function htmlToMarkdown(html: string, url: string): { title: string; content: string } {
+export function htmlToMarkdown(
+  html: string,
+  url: string,
+): { title: string; content: string; author?: string; published?: string } {
   const doc = new DOMParser().parseFromString(stripInlineHandlers(html), 'text/html');
   // Base URL so Readability resolves relative links.
   const base = doc.createElement('base');
@@ -47,7 +53,12 @@ export function htmlToMarkdown(html: string, url: string): { title: string; cont
 
   const article = new Readability(doc).parse();
   if (article?.content) {
-    return { title: article.title || doc.title, content: turndown.turndown(article.content).trim() };
+    return {
+      title: article.title || doc.title,
+      content: turndown.turndown(article.content).trim(),
+      author: article.byline?.trim() || undefined,
+      published: article.publishedTime?.trim() || undefined,
+    };
   }
   return { title: doc.title, content: (doc.body?.innerText || doc.body?.textContent || '').trim() };
 }

@@ -74,7 +74,7 @@ export async function extractTab(tabId: number): Promise<ExtractedSource & { tab
     return { kind: 'pdf', title: page.title || page.url, origin: page.url, content: await fetchPdf(page.url), tabId };
   }
 
-  const { title, content } = htmlToMarkdown(page.html, page.url);
+  const { title, content, author, published } = htmlToMarkdown(page.html, page.url);
   // Recipes, products, job postings, events: the page's own schema.org data goes first. It also
   // rescues shop pages whose text is rendered by scripts Readability does not see.
   const data = readStructuredData(page.html);
@@ -85,6 +85,8 @@ export async function extractTab(tabId: number): Promise<ExtractedSource & { tab
     origin: page.url,
     content: data ? `${data.markdown}\n\n---\n\n${content}` : content,
     structured: data?.types,
+    author,
+    published,
     tabId,
   };
 }
