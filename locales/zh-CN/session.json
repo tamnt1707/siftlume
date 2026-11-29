@@ -319,6 +319,16 @@
     "folderDenied": "未获准编辑仓库文件夹，因此已改为下载笔记。",
     "folderFailed": "无法写入仓库文件夹，因此已改为下载笔记。请在 设置 → Obsidian 中重新选择文件夹。",
     "menuPickFolder": "先选择仓库文件夹",
-    "folderGone": "仓库文件夹已被移动或删除，因此已下载笔记。请重新选择文件夹。"
+    "folderGone": "仓库文件夹已被移动或删除，因此已下载笔记。请重新选择文件夹。",
+    "blocks": {
+      "keyNumbers": "关键数据",
+      "steps": "步骤",
+      "actions": "待办",
+      "table": "对比",
+      "timeline": "时间线",
+      "diagram": "示意图",
+      "data": "数据",
+      "details": "详情"
+    }
   }
 }

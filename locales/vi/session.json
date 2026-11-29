@@ -319,6 +319,16 @@
     "folderDenied": "Không được phép chỉnh sửa thư mục vault, nên note đã được tải về thay thế.",
     "folderFailed": "Không ghi được vào thư mục vault, nên note đã được tải về thay thế. Hãy chọn lại thư mục ở Cài đặt → Obsidian.",
     "menuPickFolder": "Chọn thư mục vault để bắt đầu",
-    "folderGone": "Thư mục vault đã bị chuyển hoặc xoá, nên note đã được tải về. Hãy chọn lại thư mục."
+    "folderGone": "Thư mục vault đã bị chuyển hoặc xoá, nên note đã được tải về. Hãy chọn lại thư mục.",
+    "blocks": {
+      "keyNumbers": "Số liệu chính",
+      "steps": "Các bước",
+      "actions": "Việc cần làm",
+      "table": "So sánh",
+      "timeline": "Dòng thời gian",
+      "diagram": "Sơ đồ",
+      "data": "Số liệu",
+      "details": "Chi tiết"
+    }
   }
 }

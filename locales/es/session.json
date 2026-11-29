@@ -343,6 +343,16 @@
     "folderDenied": "No se permitió editar la carpeta de la bóveda, así que la nota se descargó.",
     "folderFailed": "No se pudo escribir en la carpeta de la bóveda, así que la nota se descargó. Vuelve a elegir la carpeta en Ajustes → Obsidian.",
     "menuPickFolder": "Elige la carpeta de tu bóveda para empezar",
-    "folderGone": "La carpeta de la bóveda se movió o se eliminó, así que la nota se descargó. Vuelve a elegir la carpeta."
+    "folderGone": "La carpeta de la bóveda se movió o se eliminó, así que la nota se descargó. Vuelve a elegir la carpeta.",
+    "blocks": {
+      "keyNumbers": "Cifras clave",
+      "steps": "Pasos",
+      "actions": "Pendientes",
+      "table": "Comparación",
+      "timeline": "Cronología",
+      "diagram": "Diagrama",
+      "data": "Datos",
+      "details": "Detalles"
+    }
   }
 }

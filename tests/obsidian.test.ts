@@ -141,9 +141,15 @@ describe('buildNote', () => {
   });
 
   it('puts the sections in order, quotes last, with empty notes at the end', () => {
-    const order = ['## TL;DR', '## Key points', '17M', '### How we got here', '## Quotes', '## My notes'].map((s) =>
-      body!.indexOf(s),
-    );
+    const order = [
+      '## TL;DR',
+      '## Key points',
+      '### Key figures',
+      '17M',
+      '### How we got here',
+      '## Quotes',
+      '## My notes',
+    ].map((s) => body!.indexOf(s));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(body).toContain('Cheaper batteries pushed EV sales up 35% in 2025.');
@@ -278,5 +284,18 @@ describe('model prose outside the summary', () => {
     const prose = md.indexOf('An overview the model wrote');
     expect(prose).toBeGreaterThan(tldr);
     expect(prose).toBeLessThan(md.indexOf('## Key points'));
+  });
+});
+
+describe('blocks without a heading', () => {
+  it('get one, in the note language, so they do not run on from the section before', () => {
+    const program = `root = Card([hero, numbers, steps])
+hero = SummaryHero("GPUI Kit", "A Rust UI kit.")
+numbers = KeyNumbers([KeyNumber("75+", "components")])
+steps = Steps([StepsItem("Add the crate", "Add it to Cargo.toml.")])`;
+    const vi = buildNote({ program, source, settings: DEFAULT_OBSIDIAN, outputLanguage: 'Vietnamese', now: NOW });
+    const md = vi.markdown;
+    expect(md).toMatch(/### Số liệu chính\n\n- \*\*75\+\*\* components/);
+    expect(md).toMatch(/### Các bước\n\n1\. \*\*Add the crate\*\*/);
   });
 });

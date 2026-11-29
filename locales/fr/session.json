@@ -343,6 +343,16 @@
     "folderDenied": "La modification du dossier du coffre n’a pas été autorisée : la note a été téléchargée.",
     "folderFailed": "Impossible d’écrire dans le dossier du coffre : la note a été téléchargée. Choisissez à nouveau le dossier dans Réglages → Obsidian.",
     "menuPickFolder": "Choisissez le dossier de votre coffre pour commencer",
-    "folderGone": "Le dossier du coffre a été déplacé ou supprimé : la note a été téléchargée. Choisissez à nouveau le dossier."
+    "folderGone": "Le dossier du coffre a été déplacé ou supprimé : la note a été téléchargée. Choisissez à nouveau le dossier.",
+    "blocks": {
+      "keyNumbers": "Chiffres clés",
+      "steps": "Étapes",
+      "actions": "À faire",
+      "table": "Comparaison",
+      "timeline": "Chronologie",
+      "diagram": "Schéma",
+      "data": "Données",
+      "details": "Détails"
+    }
   }
 }

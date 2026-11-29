@@ -343,6 +343,16 @@
     "folderDenied": "Não foi permitido editar a pasta do cofre, então a nota foi baixada.",
     "folderFailed": "Não foi possível gravar na pasta do cofre, então a nota foi baixada. Escolha a pasta de novo em Configurações → Obsidian.",
     "menuPickFolder": "Escolha a pasta do seu cofre para começar",
-    "folderGone": "A pasta do cofre foi movida ou removida, então a nota foi baixada. Escolha a pasta de novo."
+    "folderGone": "A pasta do cofre foi movida ou removida, então a nota foi baixada. Escolha a pasta de novo.",
+    "blocks": {
+      "keyNumbers": "Números-chave",
+      "steps": "Passos",
+      "actions": "A fazer",
+      "table": "Comparação",
+      "timeline": "Linha do tempo",
+      "diagram": "Diagrama",
+      "data": "Dados",
+      "details": "Detalhes"
+    }
   }
 }

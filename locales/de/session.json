@@ -331,6 +331,16 @@
     "folderDenied": "Das Bearbeiten des Vault-Ordners wurde nicht erlaubt, daher wurde die Notiz heruntergeladen.",
     "folderFailed": "In den Vault-Ordner konnte nicht geschrieben werden, daher wurde die Notiz heruntergeladen. Wähle den Ordner unter Einstellungen → Obsidian erneut.",
     "menuPickFolder": "Wähle zuerst deinen Vault-Ordner",
-    "folderGone": "Der Vault-Ordner wurde verschoben oder gelöscht, daher wurde die Notiz heruntergeladen. Wähle den Ordner erneut."
+    "folderGone": "Der Vault-Ordner wurde verschoben oder gelöscht, daher wurde die Notiz heruntergeladen. Wähle den Ordner erneut.",
+    "blocks": {
+      "keyNumbers": "Kennzahlen",
+      "steps": "Schritte",
+      "actions": "Zu tun",
+      "table": "Vergleich",
+      "timeline": "Zeitleiste",
+      "diagram": "Diagramm",
+      "data": "Daten",
+      "details": "Details"
+    }
   }
 }

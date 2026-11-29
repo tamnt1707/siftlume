@@ -331,6 +331,16 @@
     "folderDenied": "Editing the vault folder was not allowed, so the note was downloaded instead.",
     "folderFailed": "Could not write into the vault folder, so the note was downloaded instead. Choose the folder again in Settings → Obsidian.",
     "menuPickFolder": "Choose your vault folder to start",
-    "folderGone": "The vault folder was moved or removed, so the note was downloaded. Choose the folder again."
+    "folderGone": "The vault folder was moved or removed, so the note was downloaded. Choose the folder again.",
+    "blocks": {
+      "keyNumbers": "Key figures",
+      "steps": "Steps",
+      "actions": "To do",
+      "table": "Comparison",
+      "timeline": "Timeline",
+      "diagram": "Diagram",
+      "data": "Data",
+      "details": "Details"
+    }
   }
 }

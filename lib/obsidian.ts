@@ -88,6 +88,30 @@ function topBlocks(program: string): Node[] {
   return nodes.filter(isNode);
 }
 
+const CHARTS = new Set([
+  'BarChart',
+  'LineChart',
+  'AreaChart',
+  'HorizontalBarChart',
+  'RadarChart',
+  'PieChart',
+  'RadialChart',
+  'SingleStackedBarChart',
+  'BarList',
+]);
+
+/** The heading for a block that has none (a key of session.obsidian.blocks). */
+export function blockLabel(typeName: string | undefined) {
+  if (typeName === 'KeyNumbers') return 'keyNumbers';
+  if (typeName === 'Steps') return 'steps';
+  if (typeName === 'Checklist' || typeName === 'ActionItems') return 'actions';
+  if (typeName === 'Table' || typeName === 'Comparison') return 'table';
+  if (typeName === 'Timeline') return 'timeline';
+  if (typeName === 'Diagram') return 'diagram';
+  if (CHARTS.has(typeName ?? '')) return 'data';
+  return 'details';
+}
+
 export interface NoteInput {
   program: string;
   /** Prose the model wrote outside the summary, if any. */
@@ -146,10 +170,25 @@ export function buildNote({ program, prose, source, settings, outputLanguage, no
     .filter(Boolean)
     .slice(0, 5);
   const SKIP = new Set(['SummaryHero', 'Takeaways', 'SourceQuote', 'TagBlock', 'FollowUpBlock']);
-  const rest = nodesToMarkdown(
-    blocks.filter((b) => !SKIP.has(b.typeName ?? '')),
-    lng,
-  );
+  // A block that renders without a heading of its own (key figures, steps, a chart…) gets one,
+  // or it would read as part of the section before it.
+  let lastLabel = '';
+  const rest = blocks
+    .filter((b) => !SKIP.has(b.typeName ?? ''))
+    .map((b) => {
+      const md = nodesToMarkdown([b], lng);
+      if (!md) return '';
+      if (md.startsWith('#')) {
+        lastLabel = '';
+        return md;
+      }
+      const label = h(`obsidian.blocks.${blockLabel(b.typeName)}`);
+      if (label === lastLabel) return md;
+      lastLabel = label;
+      return `### ${label}\n\n${md}`;
+    })
+    .filter(Boolean)
+    .join('\n\n');
 
   const web = webUrl(source.origin);
   const site = web ? new URL(web).hostname.replace(/^www\./, '') : '';

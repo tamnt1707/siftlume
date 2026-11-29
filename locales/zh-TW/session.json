@@ -319,6 +319,16 @@
     "folderDenied": "未獲准編輯儲存庫資料夾，因此已改為下載筆記。",
     "folderFailed": "無法寫入儲存庫資料夾，因此已改為下載筆記。請在 設定 → Obsidian 中重新選擇資料夾。",
     "menuPickFolder": "先選擇儲存庫資料夾",
-    "folderGone": "儲存庫資料夾已被移動或刪除，因此已下載筆記。請重新選擇資料夾。"
+    "folderGone": "儲存庫資料夾已被移動或刪除，因此已下載筆記。請重新選擇資料夾。",
+    "blocks": {
+      "keyNumbers": "關鍵數據",
+      "steps": "步驟",
+      "actions": "待辦",
+      "table": "比較",
+      "timeline": "時間軸",
+      "diagram": "示意圖",
+      "data": "數據",
+      "details": "詳情"
+    }
   }
 }
